@@ -8,22 +8,32 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = $_POST['email'];
     $phone = $_POST['phone'];
     $username = $_POST['username'];
-    $password = password_hash($_POST['password'], PASSWORD_DEFAULT); // Hash password
+    $password = $_POST['password'];
+    $confirmpassword = $_POST['confirmpassword'];
 
-    $sql = "INSERT INTO tbluser (FullName, Email, PhoneNumber, Username, Password) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $con->prepare($sql);
-    $stmt->bind_param("ssiss",$fullname, $email, $phone, $username, $password);
-
-    if ($stmt->execute()) {
-        // Registration successful
-        $_SESSION['username'] = $username;
-        $_SESSION['loggedin'] = true;
-        echo "Regestration Successfully, please login......";
-        header("Location: index.php");
-        exit;
+    if ($password !== $confirmpassword) {
+        $register_error = "Passwords do not match.";
     } else {
-        // Registration failed
-        $register_error = "Registration failed. Please try again.";
+        $check = $con->prepare("SELECT ID FROM tbluser WHERE Username=? OR Email=?");
+        $check->bind_param("ss", $username, $email);
+        $check->execute();
+        if ($check->get_result()->num_rows > 0) {
+            $register_error = "Username or email is already registered.";
+        } else {
+            $hashed_password = password_hash($password, PASSWORD_DEFAULT); // Hash password
+            $stmt = $con->prepare("INSERT INTO tbluser (FullName, Email, PhoneNumber, Username, Password) VALUES (?, ?, ?, ?, ?)");
+            $stmt->bind_param("sssss", $fullname, $email, $phone, $username, $hashed_password);
+
+            if ($stmt->execute()) {
+                // Registration successful
+                $_SESSION['username'] = $username;
+                $_SESSION['loggedin'] = true;
+                header("Location: home.php");
+                exit;
+            }
+            // Registration failed
+            $register_error = "Registration failed. Please try again.";
+        }
     }
 }
 ?>
@@ -67,6 +77,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <div class="mb-3">
           <label for="password" class="form-label">Password:</label>
           <input type="password" id="password" name="password" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label for="confirmpassword" class="form-label">Confirm Password:</label>
+          <input type="password" id="confirmpassword" name="confirmpassword" class="form-control" required>
         </div>
         <button type="submit" class="btn btn-primary w-100">Register</button>
         <div class="forgot-password mt-3 text-center">
