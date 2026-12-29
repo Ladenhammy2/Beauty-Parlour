@@ -7,8 +7,10 @@ if(isset($_POST['login']))
   {
     $adminuser=$_POST['username'];
     $password=md5($_POST['password']);
-    $query=mysqli_query($con,"select ID from tbladmin where  UserName='$adminuser' && Password='$password' ");
-    $ret=mysqli_fetch_array($query);
+    $stmt=$con->prepare("select ID from tbladmin where UserName=? and Password=?");
+    $stmt->bind_param("ss",$adminuser,$password);
+    $stmt->execute();
+    $ret=$stmt->get_result()->fetch_array();
     if($ret>0){
       $_SESSION['bpmsaid']=$ret['ID'];
      header('location:dashboard.php');

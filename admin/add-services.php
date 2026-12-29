@@ -13,8 +13,9 @@ if(isset($_POST['submit']))
    
 
      
-    $query=mysqli_query($con, "insert into  tblservices(ServiceName,Cost) value('$sername','$cost')");
-    if ($query) {
+    $stmt=$con->prepare("insert into tblservices(ServiceName,Cost) values(?,?)");
+    $stmt->bind_param("sd",$sername,$cost);
+    if ($stmt->execute()) {
     	echo "<script>alert('Service has been added.');</script>"; 
     		echo "<script>window.location.href = 'add-services.php'</script>";   
     $msg="";

@@ -58,10 +58,13 @@ if (strlen($_SESSION['bpmsaid']==0)) {
 					
 	<?php
 	$invid=intval($_GET['invoiceid']);
-$ret=mysqli_query($con,"select DISTINCT  tblinvoice.PostingDate,tblcustomers.Name,tblcustomers.Email,tblcustomers.MobileNumber,tblcustomers.Gender
-	from  tblinvoice 
-	join tblcustomers on tblcustomers.ID=tblinvoice.Userid 
-	where tblinvoice.BillingId='$invid'");
+$stmt=$con->prepare("select DISTINCT  tblinvoice.PostingDate,tblcustomers.Name,tblcustomers.Email,tblcustomers.MobileNumber,tblcustomers.Gender
+	from  tblinvoice
+	join tblcustomers on tblcustomers.ID=tblinvoice.Userid
+	where tblinvoice.BillingId=?");
+$stmt->bind_param("i",$invid);
+$stmt->execute();
+$ret=$stmt->get_result();
 $cnt=1;
 while ($row=mysqli_fetch_array($ret)) {
 
@@ -100,10 +103,13 @@ while ($row=mysqli_fetch_array($ret)) {
 </tr>
 
 <?php
-$ret=mysqli_query($con,"select tblservices.ServiceName,tblservices.Cost  
-	from  tblinvoice 
-	join tblservices on tblservices.ID=tblinvoice.ServiceId 
-	where tblinvoice.BillingId='$invid'");
+$stmt=$con->prepare("select tblservices.ServiceName,tblservices.Cost
+	from  tblinvoice
+	join tblservices on tblservices.ID=tblinvoice.ServiceId
+	where tblinvoice.BillingId=?");
+$stmt->bind_param("i",$invid);
+$stmt->execute();
+$ret=$stmt->get_result();
 $cnt=1;
 while ($row=mysqli_fetch_array($ret)) {
 	?>

@@ -15,8 +15,9 @@ if(isset($_POST['submit']))
 $details=$_POST['details'];
  
      
-    $query=mysqli_query($con, "insert into  tblcustomers(Name,Email,MobileNumber,Gender,Details) value('$name','$email','$mobilenum','$gender','$details')");
-    if ($query) {
+    $stmt=$con->prepare("insert into tblcustomers(Name,Email,MobileNumber,Gender,Details) values(?,?,?,?,?)");
+    $stmt->bind_param("sssss",$name,$email,$mobilenum,$gender,$details);
+    if ($stmt->execute()) {
 echo "<script>alert('Customer has been added.');</script>"; 
 echo "<script>window.location.href = 'add-customer.php'</script>"; 
  } else {

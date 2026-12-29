@@ -14,12 +14,11 @@ if(isset($_POST['submit']))
     $phone=$_POST['phone'];
     $aptnumber = mt_rand(100000000, 999999999);
   
-    $query=mysqli_query($con,"insert into tblappointment(AptNumber,Name,Email,PhoneNumber,AptDate,AptTime,Services) value('$aptnumber','$name','$email','$phone','$adate','$atime','$services')");
-    if ($query) {
-$ret=mysqli_query($con,"select AptNumber from tblappointment where Email='$email' and  PhoneNumber='$phone'");
-$result=mysqli_fetch_array($ret);
-$_SESSION['aptno']=$result['AptNumber'];
- echo "<script>window.location.href='thank-you.php'</script>";	
+    $stmt=$con->prepare("insert into tblappointment(AptNumber,Name,Email,PhoneNumber,AptDate,AptTime,Services) values(?,?,?,?,?,?,?)");
+    $stmt->bind_param("issssss",$aptnumber,$name,$email,$phone,$adate,$atime,$services);
+    if ($stmt->execute()) {
+$_SESSION['aptno']=$aptnumber;
+ echo "<script>window.location.href='thank-you.php'</script>";
   }
   else
     {

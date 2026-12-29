@@ -85,7 +85,10 @@ $y2=date("Y",$month2);
 </tr>
 </thead>
 <?php
-$ret=mysqli_query($con,"select month(PostingDate) as lmonth,year(PostingDate) as lyear,sum(Cost) as totalprice from  tblinvoice join tblservices on tblservices.ID= tblinvoice.ServiceId where date(tblinvoice.PostingDate) between '$fdate' and '$tdate' group by lmonth,lyear");
+$stmt=$con->prepare("select month(PostingDate) as lmonth,year(PostingDate) as lyear,sum(Cost) as totalprice from  tblinvoice join tblservices on tblservices.ID= tblinvoice.ServiceId where date(tblinvoice.PostingDate) between ? and ? group by lmonth,lyear");
+$stmt->bind_param("ss",$fdate,$tdate);
+$stmt->execute();
+$ret=$stmt->get_result();
 $cnt=1;
 while ($row=mysqli_fetch_array($ret)) {
 
@@ -125,7 +128,10 @@ $y2=date("Y",$year2);
 </tr>
 </thead>
 <?php
-$ret=mysqli_query($con,"select year(PostingDate) as lyear,sum(Cost) as totalprice from  tblinvoice join tblservices on tblservices.ID= tblinvoice.ServiceId where date(tblinvoice.PostingDate) between '$fdate' and '$tdate' group by lyear");
+$stmt=$con->prepare("select year(PostingDate) as lyear,sum(Cost) as totalprice from  tblinvoice join tblservices on tblservices.ID= tblinvoice.ServiceId where date(tblinvoice.PostingDate) between ? and ? group by lyear");
+$stmt->bind_param("ss",$fdate,$tdate);
+$stmt->execute();
+$ret=$stmt->get_result();
 
 $cnt=1;
 while ($row=mysqli_fetch_array($ret)) {

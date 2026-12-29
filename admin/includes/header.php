@@ -64,8 +64,10 @@ while($result=mysqli_fetch_array($ret1))
         <div class="profile_details">  
         <?php
 $adid=$_SESSION['bpmsaid'];
-$ret=mysqli_query($con,"select AdminName from tbladmin where ID='$adid'");
-$row=mysqli_fetch_array($ret);
+$stmt=$con->prepare("select AdminName from tbladmin where ID=?");
+$stmt->bind_param("i",$adid);
+$stmt->execute();
+$row=$stmt->get_result()->fetch_array();
 $name=$row['AdminName'];
 
 ?> 

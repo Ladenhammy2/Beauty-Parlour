@@ -15,8 +15,9 @@ $email=$_POST['email'];
 $mobnumber=$_POST['mobnumber'];
 $timing=$_POST['timing'];
      
-    $query=mysqli_query($con,"update tblpage set PageTitle='$pagetitle',Email='$email',MobileNumber='$mobnumber',Timing='$timing',PageDescription='$pagedes' where  PageType='contactus'");
-    if ($query) {
+    $stmt=$con->prepare("update tblpage set PageTitle=?,Email=?,MobileNumber=?,Timing=?,PageDescription=? where PageType='contactus'");
+    $stmt->bind_param("sssss",$pagetitle,$email,$mobnumber,$timing,$pagedes);
+    if ($stmt->execute()) {
     $msg="Contact Us has been updated.";
   }
   else

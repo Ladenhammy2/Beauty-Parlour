@@ -89,8 +89,12 @@ $sdata=$_POST['searchdata'];
 							</tr> 
 							</thead> <tbody>
 <?php
-$ret=mysqli_query($con,"select distinct  tblcustomers.Name,tblinvoice.BillingId,tblinvoice.PostingDate from  tblcustomers   
-	join tblinvoice on tblcustomers.ID=tblinvoice.Userid  where tblinvoice.BillingId like '%$sdata%'");
+$slike='%'.$sdata.'%';
+$stmt=$con->prepare("select distinct  tblcustomers.Name,tblinvoice.BillingId,tblinvoice.PostingDate from  tblcustomers
+	join tblinvoice on tblcustomers.ID=tblinvoice.Userid  where tblinvoice.BillingId like ?");
+$stmt->bind_param("s",$slike);
+$stmt->execute();
+$ret=$stmt->get_result();
 $num=mysqli_num_rows($ret);
 if($num>0){
 $cnt=1;

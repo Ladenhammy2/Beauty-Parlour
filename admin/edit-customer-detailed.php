@@ -16,8 +16,9 @@ $details=$_POST['details'];
    
  $eid=$_GET['editid'];
      
-    $query=mysqli_query($con, "update  tblcustomers set Name='$name',Email='$email',MobileNumber='$mobilenum',Gender='$gender',Details='$details' where ID='$eid' ");
-    if ($query) {
+    $stmt=$con->prepare("update tblcustomers set Name=?,Email=?,MobileNumber=?,Gender=?,Details=? where ID=?");
+    $stmt->bind_param("sssssi",$name,$email,$mobilenum,$gender,$details,$eid);
+    if ($stmt->execute()) {
     $msg="Customer Detail has been Updated.";
   }
   else
@@ -85,7 +86,10 @@ $details=$_POST['details'];
   }  ?> </p>
   <?php
  $cid=$_GET['editid'];
-$ret=mysqli_query($con,"select * from  tblcustomers where ID='$cid'");
+$stmt=$con->prepare("select * from tblcustomers where ID=?");
+$stmt->bind_param("i",$cid);
+$stmt->execute();
+$ret=$stmt->get_result();
 $cnt=1;
 while ($row=mysqli_fetch_array($ret)) {
 

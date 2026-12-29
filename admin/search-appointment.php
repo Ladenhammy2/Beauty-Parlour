@@ -83,7 +83,11 @@ $sdata=$_POST['searchdata'];
 
 						<table class="table table-bordered"> <thead> <tr> <th>#</th> <th> Appointment Number</th> <th>Name</th><th>Mobile Number</th> <th>Appointment Date</th><th>Appointment Time</th><th>Action</th> </tr> </thead> <tbody>
 <?php
-$ret=mysqli_query($con,"select *from  tblappointment where AptNumber like '%$sdata%' || Name like '%$sdata%' || PhoneNumber like '%$sdata%'");
+$slike='%'.$sdata.'%';
+$stmt=$con->prepare("select * from tblappointment where AptNumber like ? or Name like ? or PhoneNumber like ?");
+$stmt->bind_param("sss",$slike,$slike,$slike);
+$stmt->execute();
+$ret=$stmt->get_result();
 $num=mysqli_num_rows($ret);
 if($num>0){
 $cnt=1;

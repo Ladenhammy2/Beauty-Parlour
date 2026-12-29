@@ -13,8 +13,9 @@ if(isset($_POST['submit']))
    
  $eid=$_GET['editid'];
      
-    $query=mysqli_query($con, "update  tblservices set ServiceName='$sername',Cost='$cost' where ID='$eid' ");
-    if ($query) {
+    $stmt=$con->prepare("update tblservices set ServiceName=?,Cost=? where ID=?");
+    $stmt->bind_param("sdi",$sername,$cost,$eid);
+    if ($stmt->execute()) {
     $msg="Service has been Updated.";
   }
   else
@@ -82,7 +83,10 @@ if(isset($_POST['submit']))
   }  ?> </p>
   <?php
  $cid=$_GET['editid'];
-$ret=mysqli_query($con,"select * from  tblservices where ID='$cid'");
+$stmt=$con->prepare("select * from tblservices where ID=?");
+$stmt->bind_param("i",$cid);
+$stmt->execute();
+$ret=$stmt->get_result();
 $cnt=1;
 while ($row=mysqli_fetch_array($ret)) {
 
