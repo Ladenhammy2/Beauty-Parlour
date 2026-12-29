@@ -62,7 +62,7 @@ while ($row=mysqli_fetch_array($ret)) {
           			<span class="icon-map-signs"></span>
           		</div>
           		<h3 class="mb-4">Address</h3>
-	            <p><?php  echo $row['PageDescription'];?></p>
+	            <p><?php  echo e($row['PageDescription']);?></p>
 	          </div>
           </div>
           <div class="col-md-3 d-flex">
@@ -71,7 +71,7 @@ while ($row=mysqli_fetch_array($ret)) {
           			<span class="icon-phone2"></span>
           		</div>
           		<h3 class="mb-4">Contact Number</h3>
-	            <p><a href="tel://1234567920">+ <?php  echo $row['MobileNumber'];?></a></p>
+	            <p><a href="tel://1234567920">+ <?php  echo e($row['MobileNumber']);?></a></p>
 	          </div>
           </div>
           <div class="col-md-3 d-flex">
@@ -80,7 +80,7 @@ while ($row=mysqli_fetch_array($ret)) {
           			<span class="icon-paper-plane"></span>
           		</div>
           		<h3 class="mb-4">Email Address</h3>
-	            <p><a href="mailto:info@yoursite.com"><?php  echo $row['Email'];?></a></p>
+	            <p><a href="mailto:info@yoursite.com"><?php  echo e($row['Email']);?></a></p>
 	          </div>
           </div>
           <div class="col-md-3 d-flex">
@@ -89,7 +89,7 @@ while ($row=mysqli_fetch_array($ret)) {
           			<span class="icon-globe"></span>
           		</div>
           		<h3 class="mb-4">Timing</h3>
-	            <p><?php  echo $row['Timing'];?></p>
+	            <p><?php  echo e($row['Timing']);?></p>
 	          </div>
           </div>
           <?php } ?>

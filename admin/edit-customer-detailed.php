@@ -83,7 +83,7 @@ $details=$_POST['details'];
 							<form method="post">
 								<?php csrf_field(); ?>
 								<p style="font-size:16px; color:red" align="center"> <?php if(!empty($msg)){
-    echo $msg;
+    echo e($msg);
   }  ?> </p>
   <?php
  $cid=$_GET['editid'] ?? 0;
@@ -97,8 +97,8 @@ while ($row=mysqli_fetch_array($ret)) {
 ?> 
 
   
-							 <div class="form-group"> <label for="exampleInputEmail1">Name</label> <input type="text" class="form-control" id="name" name="name"  value="<?php  echo $row['Name'];?>" required="true"> </div> <div class="form-group"> <label for="exampleInputPassword1">Email</label> <input type="text" id="email" name="email" class="form-control"  value="<?php  echo $row['Email'];?>" required="true"> </div>
-							 <div class="form-group"> <label for="exampleInputPassword1">Mobile Number</label> <input type="text" id="mobilenum" name="mobilenum" class="form-control"  value="<?php  echo $row['MobileNumber'];?>" required="true"> </div>
+							 <div class="form-group"> <label for="exampleInputEmail1">Name</label> <input type="text" class="form-control" id="name" name="name"  value="<?php  echo e($row['Name']);?>" required="true"> </div> <div class="form-group"> <label for="exampleInputPassword1">Email</label> <input type="text" id="email" name="email" class="form-control"  value="<?php  echo e($row['Email']);?>" required="true"> </div>
+							 <div class="form-group"> <label for="exampleInputPassword1">Mobile Number</label> <input type="text" id="mobilenum" name="mobilenum" class="form-control"  value="<?php  echo e($row['MobileNumber']);?>" required="true"> </div>
 							 <div class="form-group"> <label for="exampleInputPassword1">Gender</label> <?php if($row['Gender']=="Male")
 {?><input type="radio" id="gender" name="gender" value="Male" checked="true">Male
 
@@ -117,8 +117,8 @@ while ($row=mysqli_fetch_array($ret)) {
   <input type="radio" name="gender" value="Female" >Female
   <input type="radio" name="gender" value="Transgender" checked="true">Transgender
                    <?php }?>
-                   <div class="form-group"> <label for="exampleInputEmail1">Details</label> <textarea type="text" class="form-control" id="details" name="details" placeholder="Details" required="true" rows="12" cols="4"><?php  echo $row['Details'];?></textarea> </div>
-                   <div class="form-group"> <label for="exampleInputPassword1">Creation Date</label> <input type="text" id="" name="" class="form-control"  value="<?php  echo $row['CreationDate'];?>" readonly='true'> </div>
+                   <div class="form-group"> <label for="exampleInputEmail1">Details</label> <textarea type="text" class="form-control" id="details" name="details" placeholder="Details" required="true" rows="12" cols="4"><?php  echo e($row['Details']);?></textarea> </div>
+                   <div class="form-group"> <label for="exampleInputPassword1">Creation Date</label> <input type="text" id="" name="" class="form-control"  value="<?php  echo e($row['CreationDate']);?>" readonly='true'> </div>
 
 							 <?php } ?>
 							  <button type="submit" name="submit" class="btn btn-default">Update</button> </form> 

@@ -98,7 +98,7 @@ return true;
 							<form method="post" name="changepassword" onsubmit="return checkpass();" action="">
 								<?php csrf_field(); ?>
 								<p style="font-size:16px; color:red" align="center"> <?php if(!empty($msg)){
-    echo $msg;
+    echo e($msg);
   }  ?> </p>
 
   <?php

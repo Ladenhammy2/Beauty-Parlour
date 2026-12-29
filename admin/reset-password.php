@@ -80,7 +80,7 @@ return true;
 						<form role="form" method="post" action="" name="changepassword" onsubmit="return checkpass();">
 							<?php csrf_field(); ?>
 							<p style="font-size:16px; color:red" align="center"> <?php if(!empty($msg)){
-    echo $msg;
+    echo e($msg);
   }  ?> </p>
 							<input type="password" name="newpassword" class="lock" placeholder="New Password" required="true">
 							

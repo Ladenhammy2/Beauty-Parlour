@@ -67,7 +67,7 @@ while ($row=mysqli_fetch_array($ret)) {
 
 ?>
 
-						 <tr> <th scope="row"><?php echo $cnt;?></th> <td><?php  echo $row['AptNumber'];?></td> <td><?php  echo $row['Name'];?></td><td><?php  echo $row['PhoneNumber'];?></td><td><?php  echo $row['AptDate'];?></td> <td><?php  echo $row['AptTime'];?></td> <td><a href="view-appointment.php?viewid=<?php echo $row['ID'];?>">View</a></td> </tr>   <?php 
+						 <tr> <th scope="row"><?php echo e($cnt);?></th> <td><?php  echo e($row['AptNumber']);?></td> <td><?php  echo e($row['Name']);?></td><td><?php  echo e($row['PhoneNumber']);?></td><td><?php  echo e($row['AptDate']);?></td> <td><?php  echo e($row['AptTime']);?></td> <td><a href="view-appointment.php?viewid=<?php echo e($row['ID']);?>">View</a></td> </tr>   <?php 
 $cnt=$cnt+1;
 }?></tbody> </table> 
 					</div>

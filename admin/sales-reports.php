@@ -62,7 +62,7 @@ if (empty($_SESSION['bpmsaid'])) {
 							<form method="post" name="bwdatesreport"  action="sales-reports-detail.php" enctype="multipart/form-data">
 								<?php csrf_field(); ?>
 								<p style="font-size:16px; color:red" align="center"> <?php if(!empty($msg)){
-    echo $msg;
+    echo e($msg);
   }  ?> </p>
 
   

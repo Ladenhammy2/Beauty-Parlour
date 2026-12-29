@@ -79,7 +79,7 @@ if(isset($_POST['login']))
 						<form role="form" method="post" action="">
 							<?php csrf_field(); ?>
 							<p style="font-size:16px; color:red" align="center"> <?php if(!empty($msg)){
-    echo $msg;
+    echo e($msg);
   }  ?> </p>
 							<input type="text" class="user" name="username" placeholder="Username" required="true">
 							<input type="password" name="password" class="lock" placeholder="Password" required="true">

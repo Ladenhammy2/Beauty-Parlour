@@ -70,24 +70,24 @@ while ($row=mysqli_fetch_array($ret)) {
 ?>				
 				
 					<div class="table-responsive bs-example widget-shadow">
-						<h4>Invoice #<?php echo $invid;?></h4>
+						<h4>Invoice #<?php echo e($invid);?></h4>
 						<table class="table table-bordered" width="100%" border="1"> 
 <tr>
 <th colspan="6">Customer Details</th>	
 </tr>
 							 <tr> 
 								<th>Name</th> 
-								<td><?php echo $row['Name']?></td> 
+								<td><?php echo e($row['Name'])?></td> 
 								<th>Contact no.</th> 
-								<td><?php echo $row['MobileNumber']?></td>
+								<td><?php echo e($row['MobileNumber'])?></td>
 								<th>Email </th> 
-								<td><?php echo $row['Email']?></td>
+								<td><?php echo e($row['Email'])?></td>
 							</tr> 
 							 <tr> 
 								<th>Gender</th> 
-								<td><?php echo $row['Gender']?></td> 
+								<td><?php echo e($row['Gender'])?></td> 
 								<th>Invoice Date</th> 
-								<td colspan="3"><?php echo $row['PostingDate']?></td> 
+								<td colspan="3"><?php echo e($row['PostingDate'])?></td> 
 							</tr> 
 <?php }?>
 </table> 
@@ -115,9 +115,9 @@ while ($row=mysqli_fetch_array($ret)) {
 	?>
 
 <tr>
-<th><?php echo $cnt;?></th>
-<td><?php echo $row['ServiceName']?></td>	
-<td><?php echo $subtotal=$row['Cost']?></td>
+<th><?php echo e($cnt);?></th>
+<td><?php echo e($row['ServiceName'])?></td>	
+<td><?php echo e($subtotal=$row['Cost'])?></td>
 </tr>
 <?php 
 $cnt=$cnt+1;
@@ -126,7 +126,7 @@ $gtotal+=$subtotal;
 
 <tr>
 <th colspan="2" style="text-align:center">Grand Total</th>
-<th><?php echo $gtotal?></th>	
+<th><?php echo e($gtotal)?></th>	
 
 </tr>
 </table>

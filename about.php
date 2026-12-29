@@ -65,11 +65,11 @@ while ($row=mysqli_fetch_array($ret)) {
 ?>
 	          <div class="heading-section mb-4 mt-md-5">
 	          	<h1 class="big">About</h1>
-	          	<span class="subheading"><?php  echo $row['PageTitle'];?></span>
+	          	<span class="subheading"><?php  echo e($row['PageTitle']);?></span>
 	           
 	          </div>
 	          <div class="pb-md-5">
-							<p><?php  echo $row['PageDescription'];?>.</p>
+							<p><?php  echo e($row['PageDescription']);?>.</p>
 							
 						</div>
 						<?php } ?>

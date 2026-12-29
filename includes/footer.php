@@ -45,9 +45,9 @@ while ($row=mysqli_fetch_array($ret)) {
 
 ?>
 	              <ul>
-	                <li><span class="icon icon-map-marker"></span><span class="text"><?php  echo $row['PageDescription'];?></span></li>
-	                <li><a href="#"><span class="icon icon-phone"></span><span class="text">+<?php  echo $row['MobileNumber'];?></span></a></li>
-	                <li><a href="#"><span class="icon icon-envelope"></span><span class="text"><?php  echo $row['Email'];?></span></a></li>
+	                <li><span class="icon icon-map-marker"></span><span class="text"><?php  echo e($row['PageDescription']);?></span></li>
+	                <li><a href="#"><span class="icon icon-phone"></span><span class="text">+<?php  echo e($row['MobileNumber']);?></span></a></li>
+	                <li><a href="#"><span class="icon icon-envelope"></span><span class="text"><?php  echo e($row['Email']);?></span></a></li>
 	              </ul>
 	            </div>
                <?php } ?>

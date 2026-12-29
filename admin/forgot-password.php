@@ -70,7 +70,7 @@ if(isset($_POST['submit']))
 						<form role="form" method="post" action="">
 							<?php csrf_field(); ?>
 							<p style="font-size:16px; color:red" align="center"> <?php if(!empty($msg)){
-    echo $msg;
+    echo e($msg);
   }  ?> </p>
 							<input type="text" name="email" class="lock" placeholder="Email" required="true">
 							

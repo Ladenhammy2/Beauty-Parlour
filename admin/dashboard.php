@@ -70,7 +70,7 @@ $totalcust=mysqli_num_rows($query1);
 							<h4>Customer</h4>
 						</div>
 						<div class="stats-right">
-							<label> <?php echo $totalcust;?></label>
+							<label> <?php echo e($totalcust);?></label>
 						</div>
 						<div class="clearfix"> </div>	
 					</div>
@@ -83,7 +83,7 @@ $totalappointment=mysqli_num_rows($query2);
 							<h4>Appointment</h4>
 						</div>
 						<div class="stats-right">
-							<label> <?php echo $totalappointment;?></label>
+							<label> <?php echo e($totalappointment);?></label>
 						</div>
 						<div class="clearfix"> </div>	
 					</div>
@@ -96,7 +96,7 @@ $totalaccapt=mysqli_num_rows($query3);
 							<h4>Accepted Apt</h4>
 						</div>
 						<div class="stats-right">
-							<label><?php echo $totalaccapt;?></label>
+							<label><?php echo e($totalaccapt);?></label>
 						</div>
 						<div class="clearfix"> </div>	
 					</div>
@@ -116,7 +116,7 @@ $totalrejapt=mysqli_num_rows($query4);
 							<h4>Rejected Apt</h4>
 						</div>
 						<div class="stats-right">
-							<label> <?php echo $totalrejapt;?></label>
+							<label> <?php echo e($totalrejapt);?></label>
 						</div>
 						<div class="clearfix"> </div>	
 					</div>
@@ -129,7 +129,7 @@ $totalser=mysqli_num_rows($query5);
 							<h4>Services</h4>
 						</div>
 						<div class="stats-right">
-							<label> <?php echo $totalser;?></label>
+							<label> <?php echo e($totalser);?></label>
 						</div>
 						<div class="clearfix"> </div>	
 					</div>
@@ -152,7 +152,7 @@ $todysale+=$todays_sale;
 							<h4>Sales</h4>
 						</div>
 						<div class="stats-right">
-							<label> <?php echo $todysale;?></label>
+							<label> <?php echo e($todysale);?></label>
 						</div>
 						<div class="clearfix"> </div>	
 					</div>
@@ -182,7 +182,7 @@ $yesterdaysale+=$yesterdays_sale;
 							<h4>Sales</h4>
 						</div>
 						<div class="stats-right">
-							<label> <?php echo $yesterdaysale;?></label>
+							<label> <?php echo e($yesterdaysale);?></label>
 						</div>
 						<div class="clearfix"> </div>	
 					</div>
@@ -205,7 +205,7 @@ $tseven+=$sevendays_sale;
 							<h4>Sale</h4>
 						</div>
 						<div class="stats-right">
-							<label> <?php echo $tseven;?></label>
+							<label> <?php echo e($tseven);?></label>
 						</div>
 						<div class="clearfix"> </div>	
 					</div>
@@ -228,7 +228,7 @@ $totalsale+=$total_sale;
 							<h4>Sales</h4>
 						</div>
 						<div class="stats-right">
-							<label><?php echo $totalsale;?></label>
+							<label><?php echo e($totalsale);?></label>
 						</div>
 						<div class="clearfix"> </div>	
 					</div>

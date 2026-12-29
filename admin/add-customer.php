@@ -78,7 +78,7 @@ echo "<script>alert('Something Went Wrong. Please try again.');</script>";
 							<form method="post">
 								<?php csrf_field(); ?>
 								<p style="font-size:16px; color:red" align="center"> <?php if(!empty($msg)){
-    echo $msg;
+    echo e($msg);
   }  ?> </p>
 
   

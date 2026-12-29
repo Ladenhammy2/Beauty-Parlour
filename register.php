@@ -44,7 +44,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </head>
 <body class="bg-light d-flex align-items-center justify-content-center" style="min-height:100vh;">
     <div class="login-container shadow p-4 bg-white rounded" style="width:350px;">
-      <?php if (isset($register_error)) echo "<div class='alert alert-danger text-center py-2'>$register_error</div>"; ?>
+      <?php if (isset($register_error)) echo "<div class='alert alert-danger text-center py-2'>".e($register_error)."</div>"; ?>
       <form class="login-form" method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
         <?php csrf_field(); ?>
         <h2 class="text-center mb-4">Register</h2>

@@ -24,12 +24,12 @@ $num=mysqli_num_rows($ret1);
 
 ?>  
             <li class="dropdown head-dpdn">
-              <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false"><i class="fa fa-bell"></i><span class="badge blue"><?php echo $num;?></span></a>
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false"><i class="fa fa-bell"></i><span class="badge blue"><?php echo e($num);?></span></a>
               
               <ul class="dropdown-menu">
                 <li>
                   <div class="notification_header">
-                    <h3>You have <?php echo $num;?> new notification</h3>
+                    <h3>You have <?php echo e($num);?> new notification</h3>
                   </div>
                 </li>
                 <li>
@@ -39,7 +39,7 @@ $num=mysqli_num_rows($ret1);
 while($result=mysqli_fetch_array($ret1))
 {
             ?>
-                 <a class="dropdown-item" href="view-appointment.php?viewid=<?php echo $result['ID'];?>">New appointment received from <?php echo $result['Name'];?> </a><br />
+                 <a class="dropdown-item" href="view-appointment.php?viewid=<?php echo e($result['ID']);?>">New appointment received from <?php echo e($result['Name']);?> </a><br />
 <?php }} else {?>
     <a class="dropdown-item" href="all-appointment.php">No New Appointment Received</a>
         <?php } ?>
@@ -77,7 +77,7 @@ $name=$row['AdminName'] ?? '';
                 <div class="profile_img"> 
                   <span class="prfil-img"><img src="images/download (1).png" alt="" width="50" height="60"> </span> 
                   <div class="user-name">
-                    <p><?php echo $name; ?></p>
+                    <p><?php echo e($name); ?></p>
                     <span>Administrator</span>
                   </div>
                   <i class="fa fa-angle-down lnr"></i>

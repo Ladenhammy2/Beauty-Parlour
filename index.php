@@ -63,7 +63,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           <label class="form-label">Password:</label>
           <input type="password" name="password" class="form-control" required>
         </div>
-        <?php if (isset($login_error)) echo "<div class='alert alert-danger text-center py-2'>$login_error</div>"; ?>
+        <?php if (isset($login_error)) echo "<div class='alert alert-danger text-center py-2'>".e($login_error)."</div>"; ?>
         <button type="submit" class="btn btn-primary w-100">Login</button>
         <div class="forgot-password mt-3 text-center">
           <a href="register.php">Register Now</a> | <a href="admin/index.php">Admin Login</a>

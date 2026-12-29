@@ -133,7 +133,7 @@ $_SESSION['aptno']=$aptnumber;
               while($row=mysqli_fetch_array($query))
               {
               ?>
-		                       <option value="<?php echo $row['ServiceName'];?>"><?php echo $row['ServiceName'];?></option>
+		                       <option value="<?php echo e($row['ServiceName']);?>"><?php echo e($row['ServiceName']);?></option>
 		                       <?php } ?> 
 		                      </select>
 		                    </div>

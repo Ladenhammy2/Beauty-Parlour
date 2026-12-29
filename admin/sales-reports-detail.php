@@ -73,7 +73,7 @@ $y1=date("Y",$month1);
 $y2=date("Y",$month2);
     ?>
 <h4 class="header-title m-t-0 m-b-30">Sales Report Month Wise</h4>
-<h4 align="center" style="color:blue">Sales Report  from <?php echo $m1."-".$y1;?> to <?php echo $m2."-".$y2;?></h4>
+<h4 align="center" style="color:blue">Sales Report  from <?php echo e($m1."-".$y1);?> to <?php echo e($m2."-".$y2);?></h4>
 <hr />
 
 						<table class="table table-bordered">  <thead>
@@ -95,9 +95,9 @@ while ($row=mysqli_fetch_array($ret)) {
 ?>
               
                 <tr>
-                    <td><?php echo $cnt;?></td>
-                  <td><?php  echo $row['lmonth']."/".$row['lyear'];?></td>
-              <td><?php  echo $total=$row['totalprice'];?></td>
+                    <td><?php echo e($cnt);?></td>
+                  <td><?php  echo e($row['lmonth']."/".$row['lyear']);?></td>
+              <td><?php  echo e($total=$row['totalprice']);?></td>
              
                     </tr>
                 <?php
@@ -106,7 +106,7 @@ $cnt++;
 }?>
 <tr>
                   <td colspan="2" align="center">Total </td>
-              <td><?php  echo $ftotal;?></td>
+              <td><?php  echo e($ftotal);?></td>
    
                  
                  
@@ -118,7 +118,7 @@ $y1=date("Y",$year1);
 $y2=date("Y",$year2);
  ?>
  <h4 class="header-title m-t-0 m-b-30">Sales Report Year Wise</h4>
-    <h4 align="center" style="color:blue">Sales Report  from <?php echo $y1;?> to <?php echo $y2;?></h4>
+    <h4 align="center" style="color:blue">Sales Report  from <?php echo e($y1);?> to <?php echo e($y2);?></h4>
     <hr />
     <table class="table table-bordered">  <thead>
 <tr>
@@ -139,9 +139,9 @@ while ($row=mysqli_fetch_array($ret)) {
 ?>
               
                 <tr>
-                    <td><?php echo $cnt;?></td>
-                   <td><?php  echo $row['lyear'];?></td>
-              <td><?php  echo $total=$row['totalprice'];?></td>
+                    <td><?php echo e($cnt);?></td>
+                   <td><?php  echo e($row['lyear']);?></td>
+              <td><?php  echo e($total=$row['totalprice']);?></td>
              
                     </tr>
                 <?php
@@ -150,7 +150,7 @@ $cnt++;
 }?>
 <tr>
                   <td colspan="2" align="center">Total </td>
-              <td><?php  echo $ftotal;?></td>
+              <td><?php  echo e($ftotal);?></td>
    
                  
                  

@@ -80,7 +80,7 @@ if(isset($_POST['submit']))
 				
 					<div class="table-responsive bs-example widget-shadow">
 						<p style="font-size:16px; color:red" align="center"> <?php if(!empty($msg)){
-    echo $msg;
+    echo e($msg);
   }  ?> </p>
 						<h4>View Appointment:</h4>
 						<?php
@@ -96,38 +96,38 @@ while ($row=mysqli_fetch_array($ret)) {
 						<table class="table table-bordered">
 							<tr>
     <th>Appointment Number</th>
-    <td><?php  echo $row['AptNumber'];?></td>
+    <td><?php  echo e($row['AptNumber']);?></td>
   </tr>
   <tr>
 <th>Name</th>
-    <td><?php  echo $row['Name'];?></td>
+    <td><?php  echo e($row['Name']);?></td>
   </tr>
 
 <tr>
     <th>Email</th>
-    <td><?php  echo $row['Email'];?></td>
+    <td><?php  echo e($row['Email']);?></td>
   </tr>
    <tr>
     <th>Mobile Number</th>
-    <td><?php  echo $row['PhoneNumber'];?></td>
+    <td><?php  echo e($row['PhoneNumber']);?></td>
   </tr>
    <tr>
     <th>Appointment Date</th>
-    <td><?php  echo $row['AptDate'];?></td>
+    <td><?php  echo e($row['AptDate']);?></td>
   </tr>
  
 <tr>
     <th>Appointment Time</th>
-    <td><?php  echo $row['AptTime'];?></td>
+    <td><?php  echo e($row['AptTime']);?></td>
   </tr>
   
   <tr>
     <th>Services</th>
-    <td><?php  echo $row['Services'];?></td>
+    <td><?php  echo e($row['Services']);?></td>
   </tr>
   <tr>
     <th>Apply Date</th>
-    <td><?php  echo $row['ApplyDate'];?></td>
+    <td><?php  echo e($row['ApplyDate']);?></td>
   </tr>
   
 
@@ -178,13 +178,13 @@ if($row['Status']=="2")
 						<table class="table table-bordered">
 							<tr>
     <th>Remark</th>
-    <td><?php echo $row['Remark']; ?></td>
+    <td><?php echo e($row['Remark']); ?></td>
   </tr>
 
 
 <tr>
 <th>Remark date</th>
-<td><?php echo $row['RemarkDate']; ?>  </td></tr>
+<td><?php echo e($row['RemarkDate']); ?>  </td></tr>
 
 						</table>
 						<?php } ?>

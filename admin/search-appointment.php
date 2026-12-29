@@ -63,7 +63,7 @@ if (empty($_SESSION['bpmsaid'])) {
 							<form method="post" name="search" action="">
 								<?php csrf_field(); ?>
 								<p style="font-size:16px; color:red" align="center"> <?php if(!empty($msg)){
-    echo $msg;
+    echo e($msg);
   }  ?> </p>
 
   
@@ -79,7 +79,7 @@ if(isset($_POST['search']))
 csrf_verify();
 $sdata=$_POST['searchdata'];
   ?>
-  <h4 align="center">Result against "<?php echo $sdata;?>" keyword </h4> 
+  <h4 align="center">Result against "<?php echo e($sdata);?>" keyword </h4> 
 
 						<table class="table table-bordered"> <thead> <tr> <th>#</th> <th> Appointment Number</th> <th>Name</th><th>Mobile Number</th> <th>Appointment Date</th><th>Appointment Time</th><th>Action</th> </tr> </thead> <tbody>
 <?php
@@ -95,7 +95,7 @@ while ($row=mysqli_fetch_array($ret)) {
 
 ?>
 
-						 <tr> <th scope="row"><?php echo $cnt;?></th> <td><?php  echo $row['AptNumber'];?></td> <td><?php  echo $row['Name'];?></td><td><?php  echo $row['PhoneNumber'];?></td><td><?php  echo $row['AptDate'];?></td> <td><?php  echo $row['AptTime'];?></td> <td><a href="view-appointment.php?viewid=<?php echo $row['ID'];?>">View</a></td> </tr>   <?php 
+						 <tr> <th scope="row"><?php echo e($cnt);?></th> <td><?php  echo e($row['AptNumber']);?></td> <td><?php  echo e($row['Name']);?></td><td><?php  echo e($row['PhoneNumber']);?></td><td><?php  echo e($row['AptDate']);?></td> <td><?php  echo e($row['AptTime']);?></td> <td><a href="view-appointment.php?viewid=<?php echo e($row['ID']);?>">View</a></td> </tr>   <?php 
 $cnt=$cnt+1;
 } } else { ?>
   <tr>

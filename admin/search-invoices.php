@@ -63,7 +63,7 @@ if (empty($_SESSION['bpmsaid'])) {
 							<form method="post" name="search" action="">
 								<?php csrf_field(); ?>
 								<p style="font-size:16px; color:red" align="center"> <?php if(!empty($msg)){
-    echo $msg;
+    echo e($msg);
   }  ?> </p>
 
   
@@ -78,7 +78,7 @@ if(isset($_POST['search']))
 csrf_verify();
 $sdata=$_POST['searchdata'];
   ?>
-  <h4 align="center">Result against "<?php echo $sdata;?>" keyword </h4> 
+  <h4 align="center">Result against "<?php echo e($sdata);?>" keyword </h4> 
 						<table class="table table-bordered"> 
 							<thead> <tr> 
 								<th>#</th> 
@@ -103,11 +103,11 @@ while ($row=mysqli_fetch_array($ret)) {
 ?>
 
 						 <tr> 
-						 	<th scope="row"><?php echo $cnt;?></th> 
-						 	<td><?php  echo $row['BillingId'];?></td>
-						 	<td><?php  echo $row['Name'];?></td>
-						 	<td><?php  echo $row['PostingDate'];?></td> 
-						 		<td><a href="view-invoice.php?invoiceid=<?php  echo $row['BillingId'];?>">View</a></td> 
+						 	<th scope="row"><?php echo e($cnt);?></th> 
+						 	<td><?php  echo e($row['BillingId']);?></td>
+						 	<td><?php  echo e($row['Name']);?></td>
+						 	<td><?php  echo e($row['PostingDate']);?></td> 
+						 		<td><a href="view-invoice.php?invoiceid=<?php  echo e($row['BillingId']);?>">View</a></td> 
 
 						  </tr>   <?php 
 $cnt=$cnt+1;
