@@ -10,8 +10,9 @@ if(isset($_POST['submit']))
     $email=$_SESSION['email'];
     $password=md5($_POST['newpassword']);
 
-        $query=mysqli_query($con,"update tbladmin set Password='$password'  where  Email='$email' && MobileNumber='$contactno' ");
-   if($query)
+        $stmt=$con->prepare("update tbladmin set Password=? where Email=? and MobileNumber=?");
+   $stmt->bind_param("sss",$password,$email,$contactno);
+   if($stmt->execute())
    {
 echo "<script>alert('Password successfully changed');</script>";
 session_destroy();

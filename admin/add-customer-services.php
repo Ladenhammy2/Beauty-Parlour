@@ -13,7 +13,9 @@ $invoiceid=mt_rand(100000000, 999999999);
 $sid=$_POST['sids'];
 for($i=0;$i<count($sid);$i++){
    $svid=$sid[$i];
-$ret=mysqli_query($con,"insert into tblinvoice(Userid,ServiceId,BillingId) values('$uid','$svid','$invoiceid');");
+$stmt=$con->prepare("insert into tblinvoice(Userid,ServiceId,BillingId) values(?,?,?)");
+$stmt->bind_param("iii",$uid,$svid,$invoiceid);
+$stmt->execute();
 
 
 echo '<script>alert("Invoice created successfully. Invoice number is "+"'.$invoiceid.'")</script>';

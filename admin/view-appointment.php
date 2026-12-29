@@ -15,8 +15,9 @@ if(isset($_POST['submit']))
      
     
      
-   $query=mysqli_query($con, "update  tblappointment set Remark='$remark',Status='$status' where ID='$cid'");
-    if ($query) {
+   $stmt=$con->prepare("update tblappointment set Remark=?,Status=? where ID=?");
+   $stmt->bind_param("ssi",$remark,$status,$cid);
+    if ($stmt->execute()) {
     $msg="All remark has been updated.";
   }
   else
@@ -85,7 +86,10 @@ if(isset($_POST['submit']))
 						<h4>View Appointment:</h4>
 						<?php
 $cid=$_GET['viewid'];
-$ret=mysqli_query($con,"select * from tblappointment where ID='$cid'");
+$stmt=$con->prepare("select * from tblappointment where ID=?");
+$stmt->bind_param("i",$cid);
+$stmt->execute();
+$ret=$stmt->get_result();
 $cnt=1;
 while ($row=mysqli_fetch_array($ret)) {
 

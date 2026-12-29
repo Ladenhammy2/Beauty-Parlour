@@ -77,8 +77,11 @@ $tdate=$_POST['todate'];
 							</tr> 
 							</thead> <tbody>
 <?php
-$ret=mysqli_query($con,"select distinct tblcustomers.Name,tblinvoice.BillingId,tblinvoice.PostingDate from  tblcustomers   
-	join tblinvoice on tblcustomers.ID=tblinvoice.Userid  where date(tblinvoice.PostingDate) between '$fdate' and '$tdate'");
+$stmt=$con->prepare("select distinct tblcustomers.Name,tblinvoice.BillingId,tblinvoice.PostingDate from  tblcustomers
+	join tblinvoice on tblcustomers.ID=tblinvoice.Userid  where date(tblinvoice.PostingDate) between ? and ?");
+$stmt->bind_param("ss",$fdate,$tdate);
+$stmt->execute();
+$ret=$stmt->get_result();
 $cnt=1;
 while ($row=mysqli_fetch_array($ret)) {
 

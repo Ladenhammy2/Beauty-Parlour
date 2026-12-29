@@ -10,10 +10,14 @@ if(isset($_POST['submit']))
 $adminid=$_SESSION['bpmsaid'];
 $cpassword=md5($_POST['currentpassword']);
 $newpassword=md5($_POST['newpassword']);
-$query=mysqli_query($con,"select ID from tbladmin where ID='$adminid' and   Password='$cpassword'");
-$row=mysqli_fetch_array($query);
+$stmt=$con->prepare("select ID from tbladmin where ID=? and Password=?");
+$stmt->bind_param("is",$adminid,$cpassword);
+$stmt->execute();
+$row=$stmt->get_result()->fetch_array();
 if($row>0){
-$ret=mysqli_query($con,"update tbladmin set Password='$newpassword' where ID='$adminid'");
+$stmt=$con->prepare("update tbladmin set Password=? where ID=?");
+$stmt->bind_param("si",$newpassword,$adminid);
+$stmt->execute();
 $msg= "Your password successully changed"; 
 } else {
 
@@ -97,7 +101,10 @@ return true;
 
   <?php
 $adminid=$_SESSION['bpmsaid'];
-$ret=mysqli_query($con,"select * from tbladmin where ID='$adminid'");
+$stmt=$con->prepare("select * from tbladmin where ID=?");
+$stmt->bind_param("i",$adminid);
+$stmt->execute();
+$ret=$stmt->get_result();
 $cnt=1;
 while ($row=mysqli_fetch_array($ret)) {
 

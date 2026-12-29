@@ -8,8 +8,10 @@ if(isset($_POST['submit']))
     $contactno=$_POST['contactno'];
     $email=$_POST['email'];
 
-        $query=mysqli_query($con,"select ID from tbladmin where  Email='$email' and MobileNumber='$contactno' ");
-    $ret=mysqli_fetch_array($query);
+        $stmt=$con->prepare("select ID from tbladmin where Email=? and MobileNumber=?");
+    $stmt->bind_param("ss",$email,$contactno);
+    $stmt->execute();
+    $ret=$stmt->get_result()->fetch_array();
     if($ret>0){
       $_SESSION['contactno']=$contactno;
       $_SESSION['email']=$email;

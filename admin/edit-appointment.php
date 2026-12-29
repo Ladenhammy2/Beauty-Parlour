@@ -65,7 +65,10 @@ if (strlen($_SESSION['bpmsaid']==0)) {
 						<h4>All Appointment:</h4>
 						<?php
 $cid=$_GET['editid'];
-$ret=mysqli_query($con,"select * from tblappointment where ID='$cid'");
+$stmt=$con->prepare("select * from tblappointment where ID=?");
+$stmt->bind_param("i",$cid);
+$stmt->execute();
+$ret=$stmt->get_result();
 $cnt=1;
 while ($row=mysqli_fetch_array($ret)) {
 

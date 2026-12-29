@@ -12,8 +12,9 @@ if(isset($_POST['submit']))
      $pagetitle=$_POST['pagetitle'];
 $pagedes=$_POST['pagedes'];
      
-    $query=mysqli_query($con,"update tblpage set PageTitle='$pagetitle',PageDescription='$pagedes' where  PageType='aboutus'");
-    if ($query) {
+    $stmt=$con->prepare("update tblpage set PageTitle=?,PageDescription=? where PageType='aboutus'");
+    $stmt->bind_param("ss",$pagetitle,$pagedes);
+    if ($stmt->execute()) {
     $msg="About Us has been updated.";
   }
   else

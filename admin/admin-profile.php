@@ -11,8 +11,9 @@ if (strlen($_SESSION['bpmsaid']==0)) {
     $aname=$_POST['adminname'];
   $mobno=$_POST['contactnumber'];
   
-     $query=mysqli_query($con, "update tbladmin set AdminName ='$aname', MobileNumber='$mobno' where ID='$adminid'");
-    if ($query) {
+     $stmt=$con->prepare("update tbladmin set AdminName=?, MobileNumber=? where ID=?");
+     $stmt->bind_param("ssi",$aname,$mobno,$adminid);
+    if ($stmt->execute()) {
     $msg="Admin profile has been updated.";
   }
   else
@@ -79,7 +80,10 @@ if (strlen($_SESSION['bpmsaid']==0)) {
 
   <?php
 $adminid=$_SESSION['bpmsaid'];
-$ret=mysqli_query($con,"select * from tbladmin where ID='$adminid'");
+$stmt=$con->prepare("select * from tbladmin where ID=?");
+$stmt->bind_param("i",$adminid);
+$stmt->execute();
+$ret=$stmt->get_result();
 $cnt=1;
 while ($row=mysqli_fetch_array($ret)) {
 
