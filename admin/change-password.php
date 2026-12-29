@@ -8,13 +8,14 @@ if (strlen($_SESSION['bpmsaid']==0)) {
 if(isset($_POST['submit']))
 {
 $adminid=$_SESSION['bpmsaid'];
-$cpassword=md5($_POST['currentpassword']);
-$newpassword=md5($_POST['newpassword']);
-$stmt=$con->prepare("select ID from tbladmin where ID=? and Password=?");
-$stmt->bind_param("is",$adminid,$cpassword);
+$stmt=$con->prepare("select Password from tbladmin where ID=?");
+$stmt->bind_param("i",$adminid);
 $stmt->execute();
 $row=$stmt->get_result()->fetch_array();
-if($row>0){
+$stored=$row['Password'];
+$valid=preg_match('/^[a-f0-9]{32}$/i',$stored) ? md5($_POST['currentpassword'])===$stored : password_verify($_POST['currentpassword'],$stored);
+if($valid){
+$newpassword=password_hash($_POST['newpassword'],PASSWORD_DEFAULT);
 $stmt=$con->prepare("update tbladmin set Password=? where ID=?");
 $stmt->bind_param("si",$newpassword,$adminid);
 $stmt->execute();

@@ -6,17 +6,28 @@ include('includes/dbconnection.php');
 if(isset($_POST['login']))
   {
     $adminuser=$_POST['username'];
-    $password=md5($_POST['password']);
-    $stmt=$con->prepare("select ID from tbladmin where UserName=? and Password=?");
-    $stmt->bind_param("ss",$adminuser,$password);
+    $stmt=$con->prepare("select ID, Password from tbladmin where UserName=?");
+    $stmt->bind_param("s",$adminuser);
     $stmt->execute();
     $ret=$stmt->get_result()->fetch_array();
-    if($ret>0){
-      $_SESSION['bpmsaid']=$ret['ID'];
-     header('location:dashboard.php');
-    }
-    else{
-    $msg="Invalid Details.";
+    if($ret){
+      // Legacy rows store MD5; verify then transparently upgrade to password_hash
+      $legacy=preg_match('/^[a-f0-9]{32}$/i',$ret['Password']);
+      $valid=$legacy ? md5($_POST['password'])===$ret['Password'] : password_verify($_POST['password'],$ret['Password']);
+      if($valid){
+        if($legacy){
+          $newhash=password_hash($_POST['password'],PASSWORD_DEFAULT);
+          $up=$con->prepare("update tbladmin set Password=? where ID=?");
+          $up->bind_param("si",$newhash,$ret['ID']);
+          $up->execute();
+        }
+        $_SESSION['bpmsaid']=$ret['ID'];
+        header('location:dashboard.php');
+      } else {
+        $msg="Invalid Details.";
+      }
+    } else {
+      $msg="Invalid Details.";
     }
   }
   ?>

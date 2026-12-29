@@ -8,7 +8,7 @@ if(isset($_POST['submit']))
   {
     $contactno=$_SESSION['contactno'];
     $email=$_SESSION['email'];
-    $password=md5($_POST['newpassword']);
+    $password=password_hash($_POST['newpassword'],PASSWORD_DEFAULT);
 
         $stmt=$con->prepare("update tbladmin set Password=? where Email=? and MobileNumber=?");
    $stmt->bind_param("sss",$password,$email,$contactno);
