@@ -7,6 +7,7 @@ if (strlen($_SESSION['bpmsaid']==0)) {
   } else{
     if(isset($_POST['submit']))
   {
+    csrf_verify();
     $adminid=$_SESSION['bpmsaid'];
     $aname=$_POST['adminname'];
   $mobno=$_POST['contactnumber'];
@@ -74,6 +75,7 @@ if (strlen($_SESSION['bpmsaid']==0)) {
 						</div>
 						<div class="form-body">
 							<form method="post">
+								<?php csrf_field(); ?>
 								<p style="font-size:16px; color:red" align="center"> <?php if($msg){
     echo $msg;
   }  ?> </p>

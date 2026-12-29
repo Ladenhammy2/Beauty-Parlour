@@ -5,6 +5,7 @@ include('includes/dbconnection.php');
 
 if(isset($_POST['login']))
   {
+    csrf_verify();
     $adminuser=$_POST['username'];
     $stmt=$con->prepare("select ID, Password from tbladmin where UserName=?");
     $stmt->bind_param("s",$adminuser);
@@ -77,6 +78,7 @@ if(isset($_POST['login']))
 					</div>
 					<div class="login-body">
 						<form role="form" method="post" action="">
+							<?php csrf_field(); ?>
 							<p style="font-size:16px; color:red" align="center"> <?php if($msg){
     echo $msg;
   }  ?> </p>

@@ -5,7 +5,7 @@ error_reporting(0);
 include('includes/dbconnection.php');
 if(isset($_POST['submit']))
   {
-
+csrf_verify();
     $name=$_POST['name'];
     $email=$_POST['email'];
     $services=$_POST['services'];
@@ -113,6 +113,7 @@ $_SESSION['aptno']=$aptnumber;
     						<span class="subheading">Reservation</span>
 								<h3 class="mb-2">Make an Appointment</h3>
 		    				<form action="#" method="post" class="appointment-form">
+		    					<?php csrf_field(); ?>
 			            <div class="row">
 			              <div class="col-sm-12">
 			                <div class="form-group">
@@ -175,6 +176,7 @@ $_SESSION['aptno']=$aptnumber;
 	<div class="cont">
         <h1>Provide Your Feedback Here</h1>
         <form action="includes/feedback.php" method="post">
+        	<?php csrf_field(); ?>
 
             <div class="form-group">
                 <label for="name">Full Name:</label>

@@ -132,6 +132,7 @@ if($row['Status']=="2")
 
 
 <form name="submit" method="post" enctype="multipart/form-data"> 
+<?php csrf_field(); ?>
 
 <tr>
     <th>Remark :</th>

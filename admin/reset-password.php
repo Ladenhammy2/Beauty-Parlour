@@ -6,6 +6,7 @@ error_reporting(0);
 
 if(isset($_POST['submit']))
   {
+    csrf_verify();
     $contactno=$_SESSION['contactno'];
     $email=$_SESSION['email'];
     $password=password_hash($_POST['newpassword'],PASSWORD_DEFAULT);
@@ -79,6 +80,7 @@ return true;
 					</div>
 					<div class="login-body">
 						<form role="form" method="post" action="" name="changepassword" onsubmit="return checkpass();">
+							<?php csrf_field(); ?>
 							<p style="font-size:16px; color:red" align="center"> <?php if($msg){
     echo $msg;
   }  ?> </p>

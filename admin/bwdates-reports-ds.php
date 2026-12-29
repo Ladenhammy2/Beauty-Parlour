@@ -61,6 +61,7 @@ if (strlen($_SESSION['bpmsaid']==0)) {
 						</div>
 						<div class="form-body">
 							<form method="post" name="bwdatesreport"  action="bwdates-reports-details.php" enctype="multipart/form-data">
+								<?php csrf_field(); ?>
 								<p style="font-size:16px; color:red" align="center"> <?php if($msg){
     echo $msg;
   }  ?> </p>

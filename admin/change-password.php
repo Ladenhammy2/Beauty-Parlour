@@ -7,6 +7,7 @@ if (strlen($_SESSION['bpmsaid']==0)) {
   } else{
 if(isset($_POST['submit']))
 {
+csrf_verify();
 $adminid=$_SESSION['bpmsaid'];
 $stmt=$con->prepare("select Password from tbladmin where ID=?");
 $stmt->bind_param("i",$adminid);
@@ -96,6 +97,7 @@ return true;
 						</div>
 						<div class="form-body">
 							<form method="post" name="changepassword" onsubmit="return checkpass();" action="">
+								<?php csrf_field(); ?>
 								<p style="font-size:16px; color:red" align="center"> <?php if($msg){
     echo $msg;
   }  ?> </p>

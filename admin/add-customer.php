@@ -8,6 +8,7 @@ if (strlen($_SESSION['bpmsaid']==0)) {
 
 if(isset($_POST['submit']))
   {
+    csrf_verify();
     $name=$_POST['name'];
     $email=$_POST['email'];
    $mobilenum=$_POST['mobilenum'];
@@ -76,6 +77,7 @@ echo "<script>alert('Something Went Wrong. Please try again.');</script>";
 						</div>
 						<div class="form-body">
 							<form method="post">
+								<?php csrf_field(); ?>
 								<p style="font-size:16px; color:red" align="center"> <?php if($msg){
     echo $msg;
   }  ?> </p>

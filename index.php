@@ -3,6 +3,7 @@ session_start();
 require_once('includes/dbconnection.php');
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    csrf_verify();
     $username = $_POST['username'];
     $password = $_POST['password'];
 
@@ -52,6 +53,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <body class="bg-light d-flex align-items-center justify-content-center" style="min-height:100vh;">
     <div class="login-container shadow p-4 bg-white rounded">
       <form class="login-form" method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
+        <?php csrf_field(); ?>
         <h2 class="text-center mb-4">Login</h2>
         <div class="mb-3">
           <label class="form-label">Username:</label>

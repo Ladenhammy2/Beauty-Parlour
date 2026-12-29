@@ -1,8 +1,10 @@
 <?php
+require_once(__DIR__.'/csrf.php');
+csrf_verify();
 function hashPassword($password) {
     return password_hash($password, PASSWORD_BCRYPT);
 }
-//Code for storing registration data for users in the database 
+//Code for storing registration data for users in the database
     $fullname = $_POST['fullname'];
     $email = $_POST['email'];
     $phone = $_POST['phone'];

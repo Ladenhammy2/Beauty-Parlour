@@ -8,7 +8,7 @@ include('includes/dbconnection.php');
 
 if(isset($_POST['submit']))
   {
-    
+    csrf_verify();
     $cid=$_GET['viewid'];
       $remark=$_POST['remark'];
       $status=$_POST['status'];
@@ -153,6 +153,7 @@ if($row['Status']=="2")
 
 
 <form name="submit" method="post" enctype="multipart/form-data"> 
+<?php csrf_field(); ?>
 
 <tr>
     <th>Remark :</th>

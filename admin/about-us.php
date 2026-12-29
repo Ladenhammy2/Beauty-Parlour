@@ -8,6 +8,7 @@ if (strlen($_SESSION['bpmsaid']==0)) {
 
 if(isset($_POST['submit']))
   {
+  	csrf_verify();
   	$bpmsaid=$_SESSION['bpmsaid'];
      $pagetitle=$_POST['pagetitle'];
 $pagedes=$_POST['pagedes'];
@@ -78,6 +79,7 @@ $pagedes=$_POST['pagedes'];
 						</div>
 						<div class="form-body">
 							<form method="post">
+								<?php csrf_field(); ?>
 								<p style="font-size:16px; color:red" align="center"> <?php if($msg){
     echo $msg;
   }  ?> </p>

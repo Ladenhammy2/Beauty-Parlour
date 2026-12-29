@@ -1,5 +1,7 @@
 <?php
-//Code for storing registration data for users in the database 
+//Code for storing registration data for users in the database
+    require_once(__DIR__.'/csrf.php');
+    csrf_verify();
     $fullname = $_POST['fullname'];
     $phone = $_POST['phone'];
     $email = $_POST['email'];

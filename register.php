@@ -3,6 +3,7 @@ session_start();
 require_once('includes/dbconnection.php');
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    csrf_verify();
     $fullname = $_POST['fullname'];
     $email = $_POST['email'];
     $phone = $_POST['phone'];
@@ -45,6 +46,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <div class="login-container shadow p-4 bg-white rounded" style="width:350px;">
       <?php if (isset($register_error)) echo "<div class='alert alert-danger text-center py-2'>$register_error</div>"; ?>
       <form class="login-form" method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
+        <?php csrf_field(); ?>
         <h2 class="text-center mb-4">Register</h2>
         <div class="mb-3">
           <label for="fullname" class="form-label">Full Name:</label>

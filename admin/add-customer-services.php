@@ -6,7 +6,7 @@ if (strlen($_SESSION['bpmsaid']==0)) {
   header('location:logout.php');
   } else{
 if(isset($_POST['submit'])){
-
+csrf_verify();
 
 $uid=intval($_GET['addid']);
 $invoiceid=mt_rand(100000000, 999999999);
@@ -78,6 +78,7 @@ echo "<script>window.location.href ='invoices.php'</script>";
 					<div class="table-responsive bs-example widget-shadow">
 						<h4>Assign Services:</h4>
 <form method="post">
+<?php csrf_field(); ?>
 						<table class="table table-bordered"> <thead> <tr> <th>#</th> <th>Service Name</th> <th>Service Price</th> <th>Action</th> </tr> </thead> <tbody>
 <?php
 $ret=mysqli_query($con,"select *from  tblservices");

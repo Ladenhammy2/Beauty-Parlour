@@ -5,6 +5,7 @@ include('includes/dbconnection.php');
 
 if(isset($_POST['submit']))
   {
+    csrf_verify();
     $contactno=$_POST['contactno'];
     $email=$_POST['email'];
 
@@ -68,6 +69,7 @@ if(isset($_POST['submit']))
 					</div>
 					<div class="login-body">
 						<form role="form" method="post" action="">
+							<?php csrf_field(); ?>
 							<p style="font-size:16px; color:red" align="center"> <?php if($msg){
     echo $msg;
   }  ?> </p>

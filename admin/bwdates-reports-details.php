@@ -5,9 +5,9 @@ include('includes/dbconnection.php');
 if (strlen($_SESSION['bpmsaid']==0)) {
   header('location:logout.php');
   } else{
-
-
-
+if($_SERVER['REQUEST_METHOD']==='POST'){
+csrf_verify();
+}
   ?>
 <!DOCTYPE HTML>
 <html>

@@ -62,6 +62,7 @@ if (strlen($_SESSION['bpmsaid']==0)) {
 						<h4>Search Invoice:</h4>
 						<div class="form-body">
 							<form method="post" name="search" action="">
+								<?php csrf_field(); ?>
 								<p style="font-size:16px; color:red" align="center"> <?php if($msg){
     echo $msg;
   }  ?> </p>
@@ -74,8 +75,8 @@ if (strlen($_SESSION['bpmsaid']==0)) {
 						</div>
 						<?php
 if(isset($_POST['search']))
-{ 
-
+{
+csrf_verify();
 $sdata=$_POST['searchdata'];
   ?>
   <h4 align="center">Result against "<?php echo $sdata;?>" keyword </h4> 
