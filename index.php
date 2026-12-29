@@ -65,8 +65,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           <input type="password" name="password" class="form-control" required>
         </div>
         <?php if (isset($login_error)) echo "<div class='alert alert-danger text-center py-2'>".e($login_error)."</div>"; ?>
+        <?php if (!empty($_SESSION['reset_done'])) { unset($_SESSION['reset_done']); echo "<div class='alert alert-success text-center py-2'>Password updated. Please log in.</div>"; } ?>
         <button type="submit" class="btn btn-primary w-100">Login</button>
         <div class="forgot-password mt-3 text-center">
+          <a href="forgot-password.php">Forgot password?</a>
+        </div>
+        <div class="forgot-password mt-2 text-center">
           <a href="register.php">Register Now</a> | <a href="admin/index.php">Admin Login</a>
         </div>
       </form>

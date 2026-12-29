@@ -18,6 +18,22 @@ if(isset($_POST['submit']))
    $stmt->bind_param("ssi",$remark,$status,$cid);
     if ($stmt->execute()) {
     $msg="All remark has been updated.";
+    // notify the customer on accept/reject
+    if($status=='1' || $status=='2'){
+      $q=$con->prepare("select Userid,AptNumber,Name,Email,AptDate,AptTime from tblappointment where ID=?");
+      $q->bind_param("i",$cid);
+      $q->execute();
+      $apt=$q->get_result()->fetch_assoc();
+      if($apt){
+        $statusText=$status=='1'?'accepted':'rejected';
+        $message="Dear {$apt['Name']}, your appointment #{$apt['AptNumber']} for {$apt['AptDate']} at {$apt['AptTime']} has been {$statusText}.";
+        if(!empty($apt['Userid'])){
+          notify_user($con,$apt['Userid'],$apt['AptNumber'],$message,$apt['Email']);
+        } elseif(defined('MAIL_ENABLED') && MAIL_ENABLED && !empty($apt['Email'])) {
+          @mail($apt['Email'],'Appointment Update',$message,'From: '.MAIL_FROM);
+        }
+      }
+    }
   }
   else
     {

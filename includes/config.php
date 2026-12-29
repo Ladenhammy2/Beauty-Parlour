@@ -13,3 +13,7 @@ if (APP_ENV === 'production') {
 } else {
     ini_set('display_errors', '1');
 }
+
+// Email notifications — needs SMTP/sendmail configured in php.ini; off by default on stock XAMPP.
+define('MAIL_ENABLED', false);
+define('MAIL_FROM', 'noreply@beautyparlour.local');

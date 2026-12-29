@@ -53,6 +53,32 @@ $ret = $stmt->get_result();
 
     <section class="ftco-section">
 			<div class="container">
+<?php
+$ns=$con->prepare("SELECT AptNumber,Message,IsRead,CreatedAt FROM tblnotifications WHERE Userid=? ORDER BY ID DESC LIMIT 10");
+$ns->bind_param("i",$uid);
+$ns->execute();
+$notifs=$ns->get_result()->fetch_all(MYSQLI_ASSOC);
+if($notifs){
+?>
+            <h4>Notifications</h4>
+            <table class="table table-bordered">
+              <thead> <tr> <th>#</th> <th>Appointment</th> <th>Message</th> <th>Date</th> </tr> </thead>
+              <tbody>
+<?php
+$ncnt=1;
+foreach($notifs as $n){
+?>
+             <tr<?php if(!$n['IsRead']) echo ' style="font-weight:bold"';?>> <td><?php echo e($ncnt);?></td> <td><?php echo e($n['AptNumber']);?></td> <td><?php echo e($n['Message']);?></td> <td><?php echo e($n['CreatedAt']);?></td> </tr>
+<?php $ncnt++; } ?>
+             </tbody>
+            </table>
+<?php
+$mark=$con->prepare("UPDATE tblnotifications SET IsRead=1 WHERE Userid=? AND IsRead=0");
+$mark->bind_param("i",$uid);
+$mark->execute();
+}
+?>
+            <h4>Appointments</h4>
             <table class="table table-bordered">
               <thead> <tr> <th>#</th> <th>Appointment Number</th> <th>Date</th> <th>Time</th> <th>Services</th> <th>Status</th> <th>Remark</th> </tr> </thead>
               <tbody>
