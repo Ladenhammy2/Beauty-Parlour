@@ -1,15 +1,14 @@
 <?php
 session_start();
-error_reporting(0);
 include('includes/dbconnection.php');
-    if (strlen($_SESSION['bpmsaid']==0)) {
+    if (empty($_SESSION['bpmsaid'])) {
   header('location:logout.php');
   } else{
 
 if(isset($_POST['submit']))
   {
     csrf_verify();
-    $cid=$_GET['viewid'];
+    $cid=$_GET['viewid'] ?? 0;
       $remark=$_POST['remark'];
       $status=$_POST['status'];
      
@@ -80,12 +79,12 @@ if(isset($_POST['submit']))
 					
 				
 					<div class="table-responsive bs-example widget-shadow">
-						<p style="font-size:16px; color:red" align="center"> <?php if($msg){
+						<p style="font-size:16px; color:red" align="center"> <?php if(!empty($msg)){
     echo $msg;
   }  ?> </p>
 						<h4>View Appointment:</h4>
 						<?php
-$cid=$_GET['viewid'];
+$cid=$_GET['viewid'] ?? 0;
 $stmt=$con->prepare("select * from tblappointment where ID=?");
 $stmt->bind_param("i",$cid);
 $stmt->execute();

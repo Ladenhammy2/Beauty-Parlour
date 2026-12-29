@@ -1,8 +1,7 @@
 <?php
 session_start();
-error_reporting(0);
 include('includes/dbconnection.php');
-if (strlen($_SESSION['bpmsaid']==0)) {
+if (empty($_SESSION['bpmsaid'])) {
   header('location:logout.php');
   } else{
 
@@ -57,7 +56,7 @@ if (strlen($_SESSION['bpmsaid']==0)) {
 					<h3 class="title1">Invoice Details</h3>
 					
 	<?php
-	$invid=intval($_GET['invoiceid']);
+	$invid=intval($_GET['invoiceid'] ?? 0);
 $stmt=$con->prepare("select DISTINCT  tblinvoice.PostingDate,tblcustomers.Name,tblcustomers.Email,tblcustomers.MobileNumber,tblcustomers.Gender
 	from  tblinvoice
 	join tblcustomers on tblcustomers.ID=tblinvoice.Userid
@@ -110,6 +109,7 @@ $stmt=$con->prepare("select tblservices.ServiceName,tblservices.Cost
 $stmt->bind_param("i",$invid);
 $stmt->execute();
 $ret=$stmt->get_result();
+$gtotal=0;
 $cnt=1;
 while ($row=mysqli_fetch_array($ret)) {
 	?>

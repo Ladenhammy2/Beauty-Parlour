@@ -1,8 +1,7 @@
 <?php
 session_start();
-error_reporting(0);
 include('includes/dbconnection.php');
-if (strlen($_SESSION['bpmsaid']==0)) {
+if (empty($_SESSION['bpmsaid'])) {
   header('location:logout.php');
   } 
      ?>
@@ -140,6 +139,7 @@ $totalser=mysqli_num_rows($query5);
  $query6=mysqli_query($con,"select tblinvoice.ServiceId as ServiceId, tblservices.Cost
  from tblinvoice 
   join tblservices  on tblservices.ID=tblinvoice.ServiceId where date(PostingDate)=CURDATE();");
+$todysale=0;
 while($row=mysqli_fetch_array($query6))
 {
 $todays_sale=$row['Cost'];
@@ -169,6 +169,7 @@ $todysale+=$todays_sale;
  $query7=mysqli_query($con,"select tblinvoice.ServiceId as ServiceId, tblservices.Cost
  from tblinvoice 
   join tblservices  on tblservices.ID=tblinvoice.ServiceId where date(PostingDate)=CURDATE()-1;");
+$yesterdaysale=0;
 while($row7=mysqli_fetch_array($query7))
 {
 $yesterdays_sale=$row7['Cost'];
@@ -191,6 +192,7 @@ $yesterdaysale+=$yesterdays_sale;
  $query8=mysqli_query($con,"select tblinvoice.ServiceId as ServiceId, tblservices.Cost
  from tblinvoice 
   join tblservices  on tblservices.ID=tblinvoice.ServiceId where date(PostingDate)>=(DATE(NOW()) - INTERVAL 7 DAY);");
+$tseven=0;
 while($row8=mysqli_fetch_array($query8))
 {
 $sevendays_sale=$row8['Cost'];
@@ -213,6 +215,7 @@ $tseven+=$sevendays_sale;
  $query9=mysqli_query($con,"select tblinvoice.ServiceId as ServiceId, tblservices.Cost
  from tblinvoice 
   join tblservices  on tblservices.ID=tblinvoice.ServiceId");
+$totalsale=0;
 while($row9=mysqli_fetch_array($query9))
 {
 $total_sale=$row9['Cost'];

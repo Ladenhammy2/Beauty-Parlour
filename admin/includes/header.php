@@ -68,7 +68,7 @@ $stmt=$con->prepare("select AdminName from tbladmin where ID=?");
 $stmt->bind_param("i",$adid);
 $stmt->execute();
 $row=$stmt->get_result()->fetch_array();
-$name=$row['AdminName'];
+$name=$row['AdminName'] ?? '';
 
 ?> 
           <ul>

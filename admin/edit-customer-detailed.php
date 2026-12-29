@@ -1,8 +1,7 @@
 <?php
 session_start();
-error_reporting(0);
 include('includes/dbconnection.php');
-if (strlen($_SESSION['bpmsaid']==0)) {
+if (empty($_SESSION['bpmsaid'])) {
   header('location:logout.php');
   } else{
 
@@ -15,7 +14,7 @@ if(isset($_POST['submit']))
     $gender=$_POST['gender'];
 $details=$_POST['details'];
    
- $eid=$_GET['editid'];
+ $eid=$_GET['editid'] ?? 0;
      
     $stmt=$con->prepare("update tblcustomers set Name=?,Email=?,MobileNumber=?,Gender=?,Details=? where ID=?");
     $stmt->bind_param("sssssi",$name,$email,$mobilenum,$gender,$details,$eid);
@@ -83,11 +82,11 @@ $details=$_POST['details'];
 						<div class="form-body">
 							<form method="post">
 								<?php csrf_field(); ?>
-								<p style="font-size:16px; color:red" align="center"> <?php if($msg){
+								<p style="font-size:16px; color:red" align="center"> <?php if(!empty($msg)){
     echo $msg;
   }  ?> </p>
   <?php
- $cid=$_GET['editid'];
+ $cid=$_GET['editid'] ?? 0;
 $stmt=$con->prepare("select * from tblcustomers where ID=?");
 $stmt->bind_param("i",$cid);
 $stmt->execute();

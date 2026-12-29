@@ -1,14 +1,12 @@
 <?php
 session_start();
-error_reporting(0);
 include('includes/dbconnection.php');
-error_reporting(0);
 
 if(isset($_POST['submit']))
   {
     csrf_verify();
-    $contactno=$_SESSION['contactno'];
-    $email=$_SESSION['email'];
+    $contactno=$_SESSION['contactno'] ?? '';
+    $email=$_SESSION['email'] ?? '';
     $password=password_hash($_POST['newpassword'],PASSWORD_DEFAULT);
 
         $stmt=$con->prepare("update tbladmin set Password=? where Email=? and MobileNumber=?");
@@ -81,7 +79,7 @@ return true;
 					<div class="login-body">
 						<form role="form" method="post" action="" name="changepassword" onsubmit="return checkpass();">
 							<?php csrf_field(); ?>
-							<p style="font-size:16px; color:red" align="center"> <?php if($msg){
+							<p style="font-size:16px; color:red" align="center"> <?php if(!empty($msg)){
     echo $msg;
   }  ?> </p>
 							<input type="password" name="newpassword" class="lock" placeholder="New Password" required="true">

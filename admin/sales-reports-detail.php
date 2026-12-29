@@ -1,8 +1,7 @@
 <?php
 session_start();
-error_reporting(0);
 include('includes/dbconnection.php');
-if (strlen($_SESSION['bpmsaid']==0)) {
+if (empty($_SESSION['bpmsaid'])) {
   header('location:logout.php');
   } else{
 if($_SERVER['REQUEST_METHOD']==='POST'){
@@ -89,6 +88,7 @@ $stmt=$con->prepare("select month(PostingDate) as lmonth,year(PostingDate) as ly
 $stmt->bind_param("ss",$fdate,$tdate);
 $stmt->execute();
 $ret=$stmt->get_result();
+$ftotal=0;
 $cnt=1;
 while ($row=mysqli_fetch_array($ret)) {
 
@@ -132,7 +132,7 @@ $stmt=$con->prepare("select year(PostingDate) as lyear,sum(Cost) as totalprice f
 $stmt->bind_param("ss",$fdate,$tdate);
 $stmt->execute();
 $ret=$stmt->get_result();
-
+$ftotal=0;
 $cnt=1;
 while ($row=mysqli_fetch_array($ret)) {
 

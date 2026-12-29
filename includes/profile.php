@@ -2,6 +2,7 @@
 session_start();
 include('dbconnection.php');
 
+$id = $_SESSION['uid'] ?? 0;
 $stmt = $con->prepare("SELECT username, email FROM tbluser WHERE id = ?");
 $stmt->bind_param("i", $id);
 $stmt->execute();

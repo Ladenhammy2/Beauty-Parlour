@@ -1,8 +1,7 @@
 <?php
 session_start();
 include('includes/dbconnection.php');
-error_reporting(0);
-if (strlen($_SESSION['bpmsaid']==0)) {
+if (empty($_SESSION['bpmsaid'])) {
   header('location:logout.php');
   } else{
 if(isset($_POST['submit']))
@@ -98,7 +97,7 @@ return true;
 						<div class="form-body">
 							<form method="post" name="changepassword" onsubmit="return checkpass();" action="">
 								<?php csrf_field(); ?>
-								<p style="font-size:16px; color:red" align="center"> <?php if($msg){
+								<p style="font-size:16px; color:red" align="center"> <?php if(!empty($msg)){
     echo $msg;
   }  ?> </p>
 

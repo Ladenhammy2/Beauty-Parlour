@@ -1,6 +1,5 @@
 <?php
 session_start();
-error_reporting(0);
 include('includes/dbconnection.php');
 
 if(isset($_POST['login']))
@@ -79,7 +78,7 @@ if(isset($_POST['login']))
 					<div class="login-body">
 						<form role="form" method="post" action="">
 							<?php csrf_field(); ?>
-							<p style="font-size:16px; color:red" align="center"> <?php if($msg){
+							<p style="font-size:16px; color:red" align="center"> <?php if(!empty($msg)){
     echo $msg;
   }  ?> </p>
 							<input type="text" class="user" name="username" placeholder="Username" required="true">

@@ -1,6 +1,5 @@
  <?php
-session_start();
-error_reporting(0);
+if (session_status() !== PHP_SESSION_ACTIVE) session_start();
 include('includes/dbconnection.php');
 ?>
  <footer class="ftco-footer ftco-section">

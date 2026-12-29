@@ -1,7 +1,10 @@
     <?php
         session_start();
-        error_reporting(0);
         include('includes/dbconnection.php');
+        if (empty($_SESSION['bpmsaid'])) {
+            header('location:logout.php');
+            exit;
+        }
     ?>
 
 <!DOCTYPE html>

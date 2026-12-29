@@ -1,8 +1,7 @@
 <?php
 session_start();
-error_reporting(0);
 include('includes/dbconnection.php');
-if (strlen($_SESSION['bpmsaid']==0)) {
+if (empty($_SESSION['bpmsaid'])) {
   header('location:logout.php');
   } else{
 
@@ -63,7 +62,7 @@ if (strlen($_SESSION['bpmsaid']==0)) {
 						<div class="form-body">
 							<form method="post" name="search" action="">
 								<?php csrf_field(); ?>
-								<p style="font-size:16px; color:red" align="center"> <?php if($msg){
+								<p style="font-size:16px; color:red" align="center"> <?php if(!empty($msg)){
     echo $msg;
   }  ?> </p>
 
