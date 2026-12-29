@@ -59,7 +59,7 @@ if (empty($_SESSION['bpmsaid'])) {
 				
 					<div class="table-responsive bs-example widget-shadow">
 						<h4>New Appointment:</h4>
-						<table class="table table-bordered"> <thead> <tr> <th>#</th> <th> Appointment Number</th> <th>Name</th><th>Mobile Number</th> <th>Appointment Date</th><th>Appointment Time</th><th>Action</th> </tr> </thead> <tbody>
+						<table class="table table-bordered data-table"> <thead> <tr> <th>#</th> <th> Appointment Number</th> <th>Name</th><th>Mobile Number</th> <th>Appointment Date</th><th>Appointment Time</th><th>Action</th> </tr> </thead> <tbody>
 <?php
 $ret=mysqli_query($con,"select *from  tblappointment where Status=''");
 $cnt=1;
@@ -67,7 +67,7 @@ while ($row=mysqli_fetch_array($ret)) {
 
 ?>
 
-						 <tr> <th scope="row"><?php echo e($cnt);?></th> <td><?php  echo e($row['AptNumber']);?></td> <td><?php  echo e($row['Name']);?></td><td><?php  echo e($row['PhoneNumber']);?></td><td><?php  echo e($row['AptDate']);?></td> <td><?php  echo e($row['AptTime']);?></td> <td><a href="view-appointment.php?viewid=<?php echo e($row['ID']);?>">View</a></td> </tr>   <?php 
+						 <tr> <th scope="row"><?php echo e($cnt);?></th> <td><?php  echo e($row['AptNumber']);?></td> <td><?php  echo e($row['Name']);?></td><td><?php  echo e($row['PhoneNumber']);?></td><td><?php  echo e(fmt_date($row['AptDate']));?></td> <td><?php  echo e($row['AptTime']);?></td> <td><a href="view-appointment.php?viewid=<?php echo e($row['ID']);?>">View</a></td> </tr>   <?php 
 $cnt=$cnt+1;
 }?></tbody> </table> 
 					</div>
@@ -104,6 +104,7 @@ $cnt=$cnt+1;
 	<!--//scrolling js-->
 	<!-- Bootstrap Core JavaScript -->
 	<script src="js/bootstrap.js"> </script>
+<?php include_once("includes/datatables.php");?>
 </body>
 </html>
 <?php }  ?>

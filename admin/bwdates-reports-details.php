@@ -60,11 +60,11 @@ csrf_verify();
 					<div class="table-responsive bs-example widget-shadow">
 						<h4>Between dates reports:</h4>
  <?php
-$fdate=$_POST['fromdate'];
-$tdate=$_POST['todate'];
+$fdate=$_POST['fromdate'] ?? '';
+$tdate=$_POST['todate'] ?? '';
 
 ?>
-<h5 align="center" style="color:blue">Report from <?php echo e($fdate)?> to <?php echo e($tdate)?></h5>
+<h5 align="center" style="color:blue">Report from <?php echo e(fmt_date($fdate))?> to <?php echo e(fmt_date($tdate))?></h5>
 
 						<table class="table table-bordered"> 
 							<thead> <tr> 
@@ -90,7 +90,7 @@ while ($row=mysqli_fetch_array($ret)) {
 						 	<th scope="row"><?php echo e($cnt);?></th> 
 						 	<td><?php  echo e($row['BillingId']);?></td>
 						 	<td><?php  echo e($row['Name']);?></td>
-						 	<td><?php  echo e($row['PostingDate']);?></td> 
+						 	<td><?php  echo e(fmt_date($row['PostingDate']));?></td> 
 						 		<td><a href="view-invoice.php?invoiceid=<?php  echo e($row['BillingId']);?>">View</a></td> 
 
 						  </tr>   <?php 

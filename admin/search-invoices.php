@@ -79,7 +79,7 @@ csrf_verify();
 $sdata=$_POST['searchdata'];
   ?>
   <h4 align="center">Result against "<?php echo e($sdata);?>" keyword </h4> 
-						<table class="table table-bordered"> 
+						<table class="table table-bordered data-table"> 
 							<thead> <tr> 
 								<th>#</th> 
 								<th>Invoice Id</th> 
@@ -106,18 +106,12 @@ while ($row=mysqli_fetch_array($ret)) {
 						 	<th scope="row"><?php echo e($cnt);?></th> 
 						 	<td><?php  echo e($row['BillingId']);?></td>
 						 	<td><?php  echo e($row['Name']);?></td>
-						 	<td><?php  echo e($row['PostingDate']);?></td> 
+						 	<td><?php  echo e(fmt_date($row['PostingDate']));?></td> 
 						 		<td><a href="view-invoice.php?invoiceid=<?php  echo e($row['BillingId']);?>">View</a></td> 
 
 						  </tr>   <?php 
 $cnt=$cnt+1;
-} } else { ?>
-  <tr>
-    <td colspan="8"> No record found against this search</td>
-
-  </tr>
-   
-<?php } }?></tbody> </table> 
+} } }?></tbody> </table> 
 					</div>
 				</div>
 			</div>
@@ -152,6 +146,7 @@ $cnt=$cnt+1;
 	<!--//scrolling js-->
 	<!-- Bootstrap Core JavaScript -->
 	<script src="js/bootstrap.js"> </script>
+<?php include_once("includes/datatables.php");?>
 </body>
 </html>
 <?php }  ?>

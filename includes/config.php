@@ -17,3 +17,10 @@ if (APP_ENV === 'production') {
 // Email notifications — needs SMTP/sendmail configured in php.ini; off by default on stock XAMPP.
 define('MAIL_ENABLED', false);
 define('MAIL_FROM', 'noreply@beautyparlour.local');
+
+// Site-wide presentation defaults — override via SetEnv in Apache config if needed.
+define('APP_TIMEZONE', getenv('APP_TIMEZONE') ?: 'Africa/Nairobi');
+define('CURRENCY_SYMBOL', getenv('CURRENCY_SYMBOL') ?: 'KSh');
+define('CURRENCY_DECIMALS', 2);
+define('APP_DATE_FORMAT', 'd/m/Y');
+date_default_timezone_set(APP_TIMEZONE);

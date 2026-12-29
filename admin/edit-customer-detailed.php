@@ -118,7 +118,7 @@ while ($row=mysqli_fetch_array($ret)) {
   <input type="radio" name="gender" value="Transgender" checked="true">Transgender
                    <?php }?>
                    <div class="form-group"> <label for="exampleInputEmail1">Details</label> <textarea type="text" class="form-control" id="details" name="details" placeholder="Details" required="true" rows="12" cols="4"><?php  echo e($row['Details']);?></textarea> </div>
-                   <div class="form-group"> <label for="exampleInputPassword1">Creation Date</label> <input type="text" id="" name="" class="form-control"  value="<?php  echo e($row['CreationDate']);?>" readonly='true'> </div>
+                   <div class="form-group"> <label for="exampleInputPassword1">Creation Date</label> <input type="text" id="" name="" class="form-control"  value="<?php  echo e(fmt_date($row['CreationDate']));?>" readonly='true'> </div>
 
 							 <?php } ?>
 							  <button type="submit" name="submit" class="btn btn-default">Update</button> </form> 

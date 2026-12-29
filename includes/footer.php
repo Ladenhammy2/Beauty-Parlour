@@ -15,7 +15,7 @@ $cnt=1;
 while ($row=mysqli_fetch_array($ret)) {
 
 ?>
-              <p><?php  echo substr($row['PageDescription'],0,200);?> <a href="about.php">More.......</a></p><?php } ?>
+              <p><?php  echo e(substr($row['PageDescription'],0,200));?> <a href="about.php">More.......</a></p><?php } ?>
             
             </div>
           </div>

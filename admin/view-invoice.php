@@ -87,7 +87,7 @@ while ($row=mysqli_fetch_array($ret)) {
 								<th>Gender</th> 
 								<td><?php echo e($row['Gender'])?></td> 
 								<th>Invoice Date</th> 
-								<td colspan="3"><?php echo e($row['PostingDate'])?></td> 
+								<td colspan="3"><?php echo e(fmt_date($row['PostingDate']))?></td> 
 							</tr> 
 <?php }?>
 </table> 
@@ -117,7 +117,7 @@ while ($row=mysqli_fetch_array($ret)) {
 <tr>
 <th><?php echo e($cnt);?></th>
 <td><?php echo e($row['ServiceName'])?></td>	
-<td><?php echo e($subtotal=$row['Cost'])?></td>
+<td><?php echo e(money($subtotal=$row['Cost']))?></td>
 </tr>
 <?php 
 $cnt=$cnt+1;
@@ -126,7 +126,7 @@ $gtotal+=$subtotal;
 
 <tr>
 <th colspan="2" style="text-align:center">Grand Total</th>
-<th><?php echo e($gtotal)?></th>	
+<th><?php echo e(money($gtotal))?></th>	
 
 </tr>
 </table>

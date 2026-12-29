@@ -68,7 +68,7 @@ if($notifs){
 $ncnt=1;
 foreach($notifs as $n){
 ?>
-             <tr<?php if(!$n['IsRead']) echo ' style="font-weight:bold"';?>> <td><?php echo e($ncnt);?></td> <td><?php echo e($n['AptNumber']);?></td> <td><?php echo e($n['Message']);?></td> <td><?php echo e($n['CreatedAt']);?></td> </tr>
+             <tr<?php if(!$n['IsRead']) echo ' style="font-weight:bold"';?>> <td><?php echo e($ncnt);?></td> <td><?php echo e($n['AptNumber']);?></td> <td><?php echo e($n['Message']);?></td> <td><?php echo e(fmt_date($n['CreatedAt']));?></td> </tr>
 <?php $ncnt++; } ?>
              </tbody>
             </table>
@@ -90,7 +90,7 @@ while ($row=mysqli_fetch_array($ret)) {
     elseif($status=='2') $status='Rejected';
     else $status='Pending';
 ?>
-             <tr> <th scope="row"><?php echo e($cnt);?></th> <td><?php echo e($row['AptNumber']);?></td> <td><?php echo e($row['AptDate']);?></td> <td><?php echo e($row['AptTime']);?></td> <td><?php echo e($row['Services']);?></td> <td><?php echo e($status);?></td> <td><?php echo e($row['Remark']);?></td> </tr>
+             <tr> <th scope="row"><?php echo e($cnt);?></th> <td><?php echo e($row['AptNumber']);?></td> <td><?php echo e(fmt_date($row['AptDate']));?></td> <td><?php echo e($row['AptTime']);?></td> <td><?php echo e($row['Services']);?></td> <td><?php echo e($status);?></td> <td><?php echo e($row['Remark']);?></td> </tr>
 <?php
 $cnt=$cnt+1;
 }

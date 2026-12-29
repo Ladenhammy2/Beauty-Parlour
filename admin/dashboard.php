@@ -152,7 +152,7 @@ $todysale+=$todays_sale;
 							<h4>Sales</h4>
 						</div>
 						<div class="stats-right">
-							<label> <?php echo e($todysale);?></label>
+							<label> <?php echo e(money($todysale));?></label>
 						</div>
 						<div class="clearfix"> </div>	
 					</div>
@@ -182,7 +182,7 @@ $yesterdaysale+=$yesterdays_sale;
 							<h4>Sales</h4>
 						</div>
 						<div class="stats-right">
-							<label> <?php echo e($yesterdaysale);?></label>
+							<label> <?php echo e(money($yesterdaysale));?></label>
 						</div>
 						<div class="clearfix"> </div>	
 					</div>
@@ -205,7 +205,7 @@ $tseven+=$sevendays_sale;
 							<h4>Sale</h4>
 						</div>
 						<div class="stats-right">
-							<label> <?php echo e($tseven);?></label>
+							<label> <?php echo e(money($tseven));?></label>
 						</div>
 						<div class="clearfix"> </div>	
 					</div>
@@ -228,7 +228,7 @@ $totalsale+=$total_sale;
 							<h4>Sales</h4>
 						</div>
 						<div class="stats-right">
-							<label><?php echo e($totalsale);?></label>
+							<label><?php echo e(money($totalsale));?></label>
 						</div>
 						<div class="clearfix"> </div>	
 					</div>

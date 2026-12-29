@@ -89,7 +89,7 @@ while ($row=mysqli_fetch_array($ret)) {
  <tr> 
 <th scope="row"><?php echo e($cnt);?></th> 
 <td><?php  echo e($row['ServiceName']);?></td> 
-<td><?php  echo e($row['Cost']);?></td> 
+<td><?php  echo e(money($row['Cost']));?></td> 
 <td><input type="checkbox" name="sids[]" value="<?php  echo e($row['ID']);?>" ></td> 
 </tr>   
 <?php 

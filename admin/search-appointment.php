@@ -81,7 +81,7 @@ $sdata=$_POST['searchdata'];
   ?>
   <h4 align="center">Result against "<?php echo e($sdata);?>" keyword </h4> 
 
-						<table class="table table-bordered"> <thead> <tr> <th>#</th> <th> Appointment Number</th> <th>Name</th><th>Mobile Number</th> <th>Appointment Date</th><th>Appointment Time</th><th>Action</th> </tr> </thead> <tbody>
+						<table class="table table-bordered data-table"> <thead> <tr> <th>#</th> <th> Appointment Number</th> <th>Name</th><th>Mobile Number</th> <th>Appointment Date</th><th>Appointment Time</th><th>Action</th> </tr> </thead> <tbody>
 <?php
 $slike='%'.$sdata.'%';
 $stmt=$con->prepare("select * from tblappointment where AptNumber like ? or Name like ? or PhoneNumber like ?");
@@ -95,15 +95,9 @@ while ($row=mysqli_fetch_array($ret)) {
 
 ?>
 
-						 <tr> <th scope="row"><?php echo e($cnt);?></th> <td><?php  echo e($row['AptNumber']);?></td> <td><?php  echo e($row['Name']);?></td><td><?php  echo e($row['PhoneNumber']);?></td><td><?php  echo e($row['AptDate']);?></td> <td><?php  echo e($row['AptTime']);?></td> <td><a href="view-appointment.php?viewid=<?php echo e($row['ID']);?>">View</a></td> </tr>   <?php 
+						 <tr> <th scope="row"><?php echo e($cnt);?></th> <td><?php  echo e($row['AptNumber']);?></td> <td><?php  echo e($row['Name']);?></td><td><?php  echo e($row['PhoneNumber']);?></td><td><?php  echo e(fmt_date($row['AptDate']));?></td> <td><?php  echo e($row['AptTime']);?></td> <td><a href="view-appointment.php?viewid=<?php echo e($row['ID']);?>">View</a></td> </tr>   <?php 
 $cnt=$cnt+1;
-} } else { ?>
-  <tr>
-    <td colspan="8"> No record found against this search</td>
-
-  </tr>
-   
-<?php } }?></tbody> </table> 
+} } }?></tbody> </table> 
 					</div>
 				</div>
 			</div>
@@ -138,6 +132,7 @@ $cnt=$cnt+1;
 	<!--//scrolling js-->
 	<!-- Bootstrap Core JavaScript -->
 	<script src="js/bootstrap.js"> </script>
+<?php include_once("includes/datatables.php");?>
 </body>
 </html>
 <?php }  ?>

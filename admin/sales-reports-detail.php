@@ -60,9 +60,9 @@ csrf_verify();
 					<div class="table-responsive bs-example widget-shadow">
 						
  				  <?php
-$fdate=$_POST['fromdate'];
-$tdate=$_POST['todate'];
-$rtype=$_POST['requesttype'];
+$fdate=$_POST['fromdate'] ?? '';
+$tdate=$_POST['todate'] ?? '';
+$rtype=$_POST['requesttype'] ?? '';
 ?>
 <?php if($rtype=='mtwise'){
 $month1=strtotime($fdate);
@@ -106,7 +106,7 @@ $cnt++;
 }?>
 <tr>
                   <td colspan="2" align="center">Total </td>
-              <td><?php  echo e($ftotal);?></td>
+              <td><?php  echo e(money($ftotal));?></td>
    
                  
                  
@@ -150,7 +150,7 @@ $cnt++;
 }?>
 <tr>
                   <td colspan="2" align="center">Total </td>
-              <td><?php  echo e($ftotal);?></td>
+              <td><?php  echo e(money($ftotal));?></td>
    
                  
                  

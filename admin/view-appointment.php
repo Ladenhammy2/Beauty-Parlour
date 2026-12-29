@@ -129,7 +129,7 @@ while ($row=mysqli_fetch_array($ret)) {
   </tr>
    <tr>
     <th>Appointment Date</th>
-    <td><?php  echo e($row['AptDate']);?></td>
+    <td><?php  echo e(fmt_date($row['AptDate']));?></td>
   </tr>
  
 <tr>
@@ -143,7 +143,7 @@ while ($row=mysqli_fetch_array($ret)) {
   </tr>
   <tr>
     <th>Apply Date</th>
-    <td><?php  echo e($row['ApplyDate']);?></td>
+    <td><?php  echo e(fmt_date($row['ApplyDate']));?></td>
   </tr>
   
 
@@ -200,7 +200,7 @@ if($row['Status']=="2")
 
 <tr>
 <th>Remark date</th>
-<td><?php echo e($row['RemarkDate']); ?>  </td></tr>
+<td><?php echo e(fmt_date($row['RemarkDate'])); ?>  </td></tr>
 
 						</table>
 						<?php } ?>
