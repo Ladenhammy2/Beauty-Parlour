@@ -10,27 +10,49 @@ csrf_verify();
     $adate=$_POST['adate'];
     $atime=$_POST['atime'];
     $phone=$_POST['phone'];
+    $uid=$_SESSION['userid'] ?? null;
 
-    $stmt=$con->prepare("insert into tblappointment(AptNumber,Name,Email,PhoneNumber,AptDate,AptTime,Services) values(?,?,?,?,?,?,?)");
-    $stmt->bind_param("issssss",$aptnumber,$name,$email,$phone,$adate,$atime,$services);
-    $ok=false;
-    for($i=0;$i<5 && !$ok;$i++){
-        $aptnumber = mt_rand(100000000, 999999999);
-        try { $ok=$stmt->execute(); }
-        catch (mysqli_sql_exception $e) {
+    $dt=DateTime::createFromFormat('n/j/Y',$adate);
+    if(!$dt || $dt->format('n/j/Y')!==$adate){
+      $msg="Please select a valid date.";
+    } elseif($dt->format('Y-m-d') < date('Y-m-d')) {
+      $msg="You cannot book an appointment for a past date.";
+    } else {
+      // a pending or accepted booking already owns this slot
+      $chk=$con->prepare("select ID from tblappointment where AptDate=? and AptTime=? and (Status is null or Status<>'2')");
+      $chk->bind_param("ss",$adate,$atime);
+      $chk->execute();
+      if($chk->get_result()->num_rows>0){
+        $msg="Sorry, that date and time is already booked. Please choose another slot.";
+      } else {
+        $stmt=$con->prepare("insert into tblappointment(AptNumber,Name,Email,PhoneNumber,AptDate,AptTime,Services,Userid,Status) values(?,?,?,?,?,?,?,?,'')");
+        $stmt->bind_param("issssssi",$aptnumber,$name,$email,$phone,$adate,$atime,$services,$uid);
+        $ok=false;
+        for($i=0;$i<5 && !$ok;$i++){
+          $aptnumber = mt_rand(100000000, 999999999);
+          try { $ok=$stmt->execute(); }
+          catch (mysqli_sql_exception $e) {
             if ($e->getCode()!=1062) throw $e; // only retry on duplicate AptNumber
+          }
         }
-    }
-    if ($ok) {
-$_SESSION['aptno']=$aptnumber;
- echo "<script>window.location.href='thank-you.php'</script>";
-  }
-  else
-    {
-      $msg="Something Went Wrong. Please try again";
+        if ($ok) {
+          $_SESSION['aptno']=$aptnumber;
+          echo "<script>window.location.href='thank-you.php'</script>";
+        } else {
+          $msg="Something Went Wrong. Please try again";
+        }
+      }
     }
 
   
+}
+
+$prefill=[];
+if(!empty($_SESSION['userid'])){
+  $s=$con->prepare("select FullName,Email,PhoneNumber from tbluser where ID=?");
+  $s->bind_param("i",$_SESSION['userid']);
+  $s->execute();
+  $prefill=$s->get_result()->fetch_assoc() ?: [];
 }
 
 ?>
@@ -117,17 +139,18 @@ $_SESSION['aptno']=$aptnumber;
     					<div class="appointment-wrap">
     						<span class="subheading">Reservation</span>
 								<h3 class="mb-2">Make an Appointment</h3>
+		    				<?php if(!empty($msg)){ echo "<p style='color:red'>".e($msg)."</p>"; } ?>
 		    				<form action="#" method="post" class="appointment-form">
 		    					<?php csrf_field(); ?>
 			            <div class="row">
 			              <div class="col-sm-12">
 			                <div class="form-group">
-					              <input type="text" class="form-control" id="name" placeholder="Name" name="name" required="true">
+					              <input type="text" class="form-control" id="name" placeholder="Name" name="name" required="true" value="<?php echo e($prefill['FullName'] ?? '');?>">
 					            </div>
 			              </div>
 			              <div class="col-sm-12">
 			                <div class="form-group">
-					              <input type="email" class="form-control" id="appointment_email" placeholder="Email" name="email" required="true">
+					              <input type="email" class="form-control" id="appointment_email" placeholder="Email" name="email" required="true" value="<?php echo e($prefill['Email'] ?? '');?>">
 					            </div>
 			              </div>
 				            <div class="col-sm-12">
@@ -158,7 +181,7 @@ $_SESSION['aptno']=$aptnumber;
 			              </div>
 			              <div class="col-sm-12">
 			                <div class="form-group">
-			                  <input type="text" class="form-control" id="phone" name="phone" placeholder="Phone" required="true" maxlength="10" pattern="[0-9]+">
+			                  <input type="text" class="form-control" id="phone" name="phone" placeholder="Phone" required="true" maxlength="10" pattern="[0-9]+" value="<?php echo e($prefill['PhoneNumber'] ?? '');?>">
 			                </div>
 			              </div>
 				          </div>

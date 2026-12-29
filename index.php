@@ -8,7 +8,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $password = $_POST['password'];
 
     // Prepare SQL statement to retrieve hashed password for the provided username
-    $sql = "SELECT username, password FROM tbluser WHERE username = ?";
+    $sql = "SELECT ID, username, password FROM tbluser WHERE username = ?";
     $stmt = $con->prepare($sql);
     $stmt->bind_param("s", $username);
     $stmt->execute();
@@ -22,6 +22,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // Verify the password
         if (password_verify($password, $hashed_password)) {
             // Password is correct, start a new session
+            $_SESSION['userid'] = $row['ID'];
             $_SESSION['username'] = $username;
             $_SESSION['loggedin'] = true;
             // Redirect to home page or dashboard

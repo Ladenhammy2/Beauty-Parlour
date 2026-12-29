@@ -10,8 +10,13 @@
             <li class="nav-item"><a href="about.php" class="nav-link">About</a></li>
            
             <li class="nav-item"><a href="contact.php" class="nav-link">Contact</a></li>
-            
+
+            <?php if(!empty($_SESSION['loggedin'])){ ?>
+            <li class="nav-item"><a href="my-appointments.php" class="nav-link">My Appointments</a></li>
             <li class="nav-item"><a href="includes/logout.php" class="nav-link">Logout</a></li>
+            <?php } else { ?>
+            <li class="nav-item"><a href="index.php" class="nav-link">Login</a></li>
+            <?php } ?>
           </ul>
         </div>
       </div>

@@ -339,7 +339,8 @@
 
   $('.appointment_date').datepicker({
 	  'format': 'm/d/yyyy',
-	  'autoclose': true
+	  'autoclose': true,
+	  'startDate': 'today'
 	});
 
 	$('.appointment_time').timepicker();

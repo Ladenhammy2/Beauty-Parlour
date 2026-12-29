@@ -26,6 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             if ($stmt->execute()) {
                 // Registration successful
+                $_SESSION['userid'] = $con->insert_id;
                 $_SESSION['username'] = $username;
                 $_SESSION['loggedin'] = true;
                 header("Location: home.php");
