@@ -10,11 +10,18 @@ csrf_verify();
     $adate=$_POST['adate'];
     $atime=$_POST['atime'];
     $phone=$_POST['phone'];
-    $aptnumber = mt_rand(100000000, 999999999);
-  
+
     $stmt=$con->prepare("insert into tblappointment(AptNumber,Name,Email,PhoneNumber,AptDate,AptTime,Services) values(?,?,?,?,?,?,?)");
     $stmt->bind_param("issssss",$aptnumber,$name,$email,$phone,$adate,$atime,$services);
-    if ($stmt->execute()) {
+    $ok=false;
+    for($i=0;$i<5 && !$ok;$i++){
+        $aptnumber = mt_rand(100000000, 999999999);
+        try { $ok=$stmt->execute(); }
+        catch (mysqli_sql_exception $e) {
+            if ($e->getCode()!=1062) throw $e; // only retry on duplicate AptNumber
+        }
+    }
+    if ($ok) {
 $_SESSION['aptno']=$aptnumber;
  echo "<script>window.location.href='thank-you.php'</script>";
   }
